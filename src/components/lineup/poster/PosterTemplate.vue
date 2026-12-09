@@ -56,23 +56,22 @@
           .tnote(v-if="team.note") {{ team.note }}
           template(v-for="(s, sIdx) in team.slots" :key="sIdx")
             .s(v-if="s.kind === 'member'" :style="{ '--c': s.classHex }")
-              img.ic(v-if="s.classIcon" :src="s.classIcon" :alt="s.className")
-              span.ic.ic-text(v-else) {{ (s.className || '?').slice(0, 2) }}
-              span.nm
-                span.ld(v-if="s.isLeader") ♛
-                | {{ s.name }}
-                span.ext(v-if="s.isExternal") ⭐
-                span.nt(v-if="s.hasNote") 📝
-              span.sk(
-                v-if="s.skills.length"
-                :class="{ 'sk-multi': layoutOf(s).rows === 2 }"
-                :style="{ '--sz': layoutOf(s).size + 'px' }"
-              )
-                img(v-for="(k, kIdx) in s.skills.slice(0, layoutOf(s).shown)" :key="kIdx" :src="k.iconUrl" :alt="k.name" :title="k.name")
-                b.sk-more(v-if="layoutOf(s).extra") +{{ layoutOf(s).extra }}
+              .s-main
+                img.ic(v-if="s.classIcon" :src="s.classIcon" :alt="s.className")
+                span.ic.ic-text(v-else) {{ (s.className || '?').slice(0, 2) }}
+                span.nm
+                  span.ld(v-if="s.isLeader") ♛
+                  | {{ s.name }}
+                  span.ext(v-if="s.isExternal") ⭐
+                  span.nt(v-if="s.hasNote") 📝
+                span.sk(v-if="s.skills.length && layoutOf(s).mode === 'inline'")
+                  img(v-for="(k, kIdx) in s.skills" :key="kIdx" :src="k.iconUrl" :alt="k.name" :title="k.name")
+              .sk.sk-below(v-if="s.skills.length && layoutOf(s).mode === 'below'")
+                img(v-for="(k, kIdx) in s.skills" :key="kIdx" :src="k.iconUrl" :alt="k.name" :title="k.name")
             .s.empty(v-else)
-              span.ic.ic-empty
-              span.nm Trống
+              .s-main
+                span.ic.ic-empty
+                span.nm Trống
 
     .rule.foot
       i
@@ -142,17 +141,17 @@ const leftTitle = computed(() => {
   background:linear-gradient(180deg,var(--crim),var(--wine));border-bottom:2px solid var(--gold);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .th small{display:block;font-size:13px;letter-spacing:.34em;color:#f1c9cf;margin-top:-3px;font-weight:600}
 .tnote{font-size:12.5px;font-style:italic;color:var(--mute);text-align:center;padding:2px 0}
-.s{display:flex;align-items:center;gap:9px;height:38px;border-bottom:1px solid rgba(200,160,74,.35);font-size:20px}
+.s{border-bottom:1px solid rgba(200,160,74,.35);font-size:20px}
 .s:last-child{border-bottom:0}
+.s-main{display:flex;align-items:center;gap:9px;height:38px}
 .ic{width:31px;height:31px;border-radius:50%;border:2.5px solid var(--c);object-fit:cover;flex:none;background:#fff}
 .ic-text{display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--c)}
 .ic-empty{border:2px dashed #d8bfb4;background:transparent}
 .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .ld{color:var(--gold);margin-right:3px}.ext{color:var(--gold);font-size:14px;margin-left:3px}.nt{font-size:14px;margin-left:4px;opacity:.85}
-.sk{display:flex;gap:3px;flex:none;--sz:25px}
-.sk img{width:var(--sz);height:var(--sz);border-radius:calc(var(--sz) / 5);object-fit:cover;border:1px solid var(--gold);background:#fff}
-.sk-multi{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--sz));gap:2px;align-content:center}
-.sk-more{display:grid;place-items:center;width:var(--sz);height:var(--sz);border-radius:calc(var(--sz) / 5);background:var(--wine);color:var(--gold2);font:700 10px 'Noto Serif',serif}
+.sk{display:flex;gap:3px;flex:none}
+.sk img{width:25px;height:25px;border-radius:5px;object-fit:cover;border:1px solid var(--gold);background:#fff}
+.sk-below{flex-wrap:wrap;padding:0 0 6px 40px}
 .s.empty{color:#c0a59a;font-style:italic;font-size:17px}
 .legend{display:flex;justify-content:center;gap:26px;font-size:15px;color:var(--mute);margin-top:6px;font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.05em}
 </style>

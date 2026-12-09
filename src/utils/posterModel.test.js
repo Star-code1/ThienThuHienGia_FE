@@ -60,19 +60,12 @@ describe('buildPosterModel', () => {
 });
 
 describe('skillLayout', () => {
-  it('tối đa 3 kỹ năng: một hàng, icon lớn', () => {
-    expect(skillLayout(0)).toEqual({ rows: 1, size: 25, shown: 0, extra: 0 });
-    expect(skillLayout(3)).toEqual({ rows: 1, size: 25, shown: 3, extra: 0 });
+  it('tối đa 3 kỹ năng: cùng dòng với tên, icon 25px', () => {
+    expect(skillLayout(0)).toEqual({ mode: 'inline', size: 25, shown: 0 });
+    expect(skillLayout(3)).toEqual({ mode: 'inline', size: 25, shown: 3 });
   });
-  it('4-8 kỹ năng: hai hàng, icon vừa, hiện đủ', () => {
-    expect(skillLayout(4)).toEqual({ rows: 2, size: 17, shown: 4, extra: 0 });
-    expect(skillLayout(8)).toEqual({ rows: 2, size: 17, shown: 8, extra: 0 });
-  });
-  it('9-12 kỹ năng: hai hàng, icon nhỏ, hiện đủ', () => {
-    expect(skillLayout(9)).toEqual({ rows: 2, size: 13, shown: 9, extra: 0 });
-    expect(skillLayout(12)).toEqual({ rows: 2, size: 13, shown: 12, extra: 0 });
-  });
-  it('trên 12: hiện 11 và chip +N', () => {
-    expect(skillLayout(15)).toEqual({ rows: 2, size: 13, shown: 11, extra: 4 });
+  it('hơn 3 kỹ năng: xuống dòng riêng dưới tên, vẫn 25px và hiện đủ', () => {
+    expect(skillLayout(4)).toEqual({ mode: 'below', size: 25, shown: 4 });
+    expect(skillLayout(15)).toEqual({ mode: 'below', size: 25, shown: 15 });
   });
 });
