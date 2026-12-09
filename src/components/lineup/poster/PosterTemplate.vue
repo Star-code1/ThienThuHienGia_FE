@@ -64,10 +64,10 @@
                   | {{ s.name }}
                   span.ext(v-if="s.isExternal") ⭐
                   span.nt(v-if="s.hasNote") 📝
-                span.sk(v-if="s.skills.length && layoutOf(s).mode === 'inline'")
-                  img(v-for="(k, kIdx) in s.skills" :key="kIdx" :src="k.iconUrl" :alt="k.name" :title="k.name")
-              .sk.sk-below(v-if="s.skills.length && layoutOf(s).mode === 'below'")
-                img(v-for="(k, kIdx) in s.skills" :key="kIdx" :src="k.iconUrl" :alt="k.name" :title="k.name")
+                .sk-grid(:style="{ '--cols': layoutOf(s).cols }")
+                  template(v-for="n in layoutOf(s).slots" :key="n")
+                    img(v-if="s.skills[n - 1]" :src="s.skills[n - 1].iconUrl" :alt="s.skills[n - 1].name" :title="s.skills[n - 1].name")
+                    span.sk-slot(v-else)
             .s.empty(v-else)
               .s-main
                 span.ic.ic-empty
@@ -143,15 +143,15 @@ const leftTitle = computed(() => {
 .tnote{font-size:12.5px;font-style:italic;color:var(--mute);text-align:center;padding:2px 0}
 .s{border-bottom:1px solid rgba(200,160,74,.35);font-size:20px}
 .s:last-child{border-bottom:0}
-.s-main{display:flex;align-items:center;gap:9px;height:38px}
+.s-main{display:flex;align-items:center;gap:9px;min-height:38px;padding:3px 0}
 .ic{width:31px;height:31px;border-radius:50%;border:2.5px solid var(--c);object-fit:cover;flex:none;background:#fff}
 .ic-text{display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--c)}
 .ic-empty{border:2px dashed #d8bfb4;background:transparent}
 .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .ld{color:var(--gold);margin-right:3px}.ext{color:var(--gold);font-size:14px;margin-left:3px}.nt{font-size:14px;margin-left:4px;opacity:.85}
-.sk{display:flex;gap:3px;flex:none}
-.sk img{width:25px;height:25px;border-radius:5px;object-fit:cover;border:1px solid var(--gold);background:#fff}
-.sk-below{flex-wrap:wrap;padding:0 0 6px 40px}
+.sk-grid{display:grid;grid-template-columns:repeat(var(--cols),25px);grid-auto-rows:25px;gap:3px;flex:none}
+.sk-grid img{width:25px;height:25px;border-radius:5px;object-fit:cover;border:1px solid var(--gold);background:#fff}
+.sk-slot{width:25px;height:25px;border-radius:5px;border:1px dashed rgba(200,160,74,.55);background:rgba(200,160,74,.06)}
 .s.empty{color:#c0a59a;font-style:italic;font-size:17px}
 .legend{display:flex;justify-content:center;gap:26px;font-size:15px;color:var(--mute);margin-top:6px;font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.05em}
 </style>

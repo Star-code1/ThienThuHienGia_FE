@@ -38,7 +38,9 @@ export function buildPosterModel({ title, eventName, dateText, meetTime, startTi
   return { title, eventName, dateText, meetTime, startTime, slogan, totalAssigned, divisions: outDivisions };
 }
 
-/** Cách xếp icon kỹ năng trên poster: tối đa 3 thì cùng dòng với tên; nhiều hơn thì xuống dòng riêng (vẫn cỡ 25px, hiện đủ). */
+/** Lưới kỹ năng mặc định của mỗi thành viên trên poster: 4 cột x 2 hàng (8 ô), icon 25px; quá 8 thì thêm hàng. */
 export function skillLayout(count) {
-  return { mode: count <= 3 ? 'inline' : 'below', size: 25, shown: count };
+  const cols = 4;
+  const rows = Math.max(2, Math.ceil(count / cols));
+  return { cols, rows, size: 25, slots: cols * rows };
 }
