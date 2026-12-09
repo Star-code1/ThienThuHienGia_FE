@@ -53,7 +53,7 @@ const themeStore = useThemeStore();
   background var(--shade-2)
   backdrop-filter blur(4px)
   padding 1rem
-  font-family 'Lora', serif
+  font-family var(--font-heading)
 
 .confirm-card
   width 100%

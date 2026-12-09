@@ -40,10 +40,11 @@ const isActive = (path) => (path === '/' ? route.path === '/' : route.path.start
     grid-template-columns repeat(5, 1fr)
     padding-bottom env(safe-area-inset-bottom)
     background var(--color-surface)
-    border-top 1px solid var(--color-border)
-    box-shadow 0 -6px 18px rgba(0, 0, 0, 0.18)
+    border-top 3px double var(--ttm-gold)
+    box-shadow 0 -6px 18px rgba(110, 15, 34, 0.18)
 
   .tab
+    position relative
     display flex
     flex-direction column
     align-items center
@@ -55,21 +56,23 @@ const isActive = (path) => (path === '/' ? route.path === '/' : route.path.start
     cursor pointer
     text-decoration none
     color var(--color-text-secondary)
-    font-family var(--font-body)
+    font-family var(--font-heading)
     -webkit-tap-highlight-color transparent
 
     &.active
-      color var(--color-brand)
+      color var(--ttm-gold-2)
+      background var(--ribbon-bg)
 
       .tab-icon
-        transform translateY(-1px) scale(1.12)
+        transform translateY(-1px) scale(1.1)
 
   .tab-icon
-    font-size 1.25rem
+    font-size 1.2rem
     line-height 1
     transition transform 0.15s ease
 
   .tab-label
-    font-size 0.72rem
-    font-weight 600
+    font-size 0.85rem
+    font-weight 700
+    letter-spacing 0.03em
 </style>

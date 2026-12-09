@@ -369,7 +369,7 @@ const openInheritModal = () => {
       icon: 'warning',
       title: 'Chưa chọn chiến kỳ!',
       text: 'Vui lòng chọn chiến kỳ hiện tại (Trận B) ở thanh công cụ trước khi kế thừa sơ đồ đội hình.',
-      confirmButtonColor: '#3b82f6',
+      confirmButtonColor: '#9b1c31',
       confirmButtonText: 'Đã hiểu',
       background: '#12161f',
       color: '#ffffff',
@@ -512,7 +512,7 @@ const handleSendNotification = async () => {
     confirmButtonText: '📢 Xác nhận truyền tin',
     cancelButtonText: 'Hủy bỏ',
     confirmButtonColor: '#eab308',
-    cancelButtonColor: '#64748b',
+    cancelButtonColor: '#9a7a6c',
     background: '#12161f',
     color: '#ffffff',
   });
@@ -540,7 +540,7 @@ const handleSendNotification = async () => {
   display flex
   flex-direction column
   background-attachment fixed
-  font-family 'Be Vietnam Pro', sans-serif
+  font-family var(--font-body)
   padding-bottom 3rem
 
   &.lineup-light

@@ -304,11 +304,11 @@ onUnmounted(() => {
 <style lang="stylus" scoped>
 .schedule-container
   position relative
-  min-height calc(100vh - 57px)
+  min-height calc(100vh - var(--nav-h, 57px))
   padding 1.5rem
   max-width 80rem
   margin 0 auto
-  font-family 'Lora', serif
+  font-family var(--font-heading)
   user-select none
   display flex
   flex-direction column
@@ -490,7 +490,7 @@ onUnmounted(() => {
   font-size 0.75rem
   line-height 1.6
   max-width 36rem
-  font-family 'Be Vietnam Pro', sans-serif
+  font-family var(--font-body)
 
   .sched-light &
     color var(--color-text-secondary)

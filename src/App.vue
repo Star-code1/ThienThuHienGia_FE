@@ -2,34 +2,28 @@
 .app-wrapper(
   :class="themeStore.theme === 'light' ? 'light-theme' : 'dark-theme'"
 )
-  //- Atmospheric Background Image
-  .bg-image(
-    :class="themeStore.theme === 'light' ? 'opacity-20 scale-100' : 'opacity-40 scale-105'"
-  )
+  //- Nền giấy poster + ấn logo mờ + khung viền vàng
+  .paper-bg(aria-hidden="true")
+  img.paper-wm(src="/assets/img/logo-nobg-512.webp" alt="" aria-hidden="true")
+  .paper-frame(aria-hidden="true")
+    svg.corner(
+      v-for="pos in corners" :key="pos" :class="pos"
+      viewBox="0 0 150 150" fill="none" stroke="currentColor" stroke-width="2.2"
+    )
+      path(d="M8 140V30Q8 8 30 8H140")
+      path(d="M20 128V38Q20 20 38 20H128" opacity=".6")
+      path(d="M34 34c18 0 30 12 30 30M34 34c0 18 12 30 30 30M52 52c10-14 28-14 36-4-10 2-14 8-14 18")
+      circle(cx="34" cy="34" r="5" fill="currentColor")
+  span.petal.p1(aria-hidden="true")
+  span.petal.p2(aria-hidden="true")
+  span.petal.p3(aria-hidden="true")
+  span.petal.p4(aria-hidden="true")
 
-  //- Gradient Overlay for Contrast
-  .bg-overlay(
-    :class="themeStore.theme === 'light' ? 'overlay-light' : 'overlay-dark'"
-  )
-
-  //- Modern Pastel Ambient Glows
-  .ambient-glows(
-    :class="themeStore.theme === 'light' ? 'glows-light' : 'glows-dark'"
-  )
-
-  //- Main Navigation Bar
   Navbar(@toggleMenu="isMenuOpen = !isMenuOpen")
-
-  //- Collapsible Menu Drawer
   SidebarDrawer(:isOpen="isMenuOpen" @close="isMenuOpen = false")
-
-  //- Thanh điều hướng dưới cùng (chỉ mobile)
   BottomNav(@more="isMenuOpen = true")
-
-  //- Login Required Prompt Modal
   LoginPromptModal
 
-  //- Main Content Area
   main.main-content
     router-view(v-slot="{ Component }")
       transition(name="page-fade" mode="out-in")
@@ -46,6 +40,7 @@ import { useThemeStore } from './stores/themeStore';
 
 const isMenuOpen = ref(false);
 const themeStore = useThemeStore();
+const corners = ['tl', 'tr', 'bl', 'br'];
 
 onMounted(() => {
   themeStore.initTheme();
@@ -53,64 +48,115 @@ onMounted(() => {
 </script>
 
 <style lang="stylus">
-/* App Container */
 .app-wrapper
   min-height 100vh
   display flex
   flex-direction column
-  font-family 'Be Vietnam Pro', system-ui, -apple-system, sans-serif
+  font-family var(--font-body)
   position relative
   overflow-x hidden
+  color var(--color-text)
+  background-color var(--color-bg)
   transition background-color 0.25s ease, color 0.25s ease
 
-  &.light-theme
-    background-color #f6efe1
-    color #2a1a14
-
-  &.dark-theme
-    background-color #120a0d
-    color #f6ecdc
-
-.bg-image
+/* ---- Nền giấy giống poster ---- */
+.paper-bg
   position fixed
   inset 0
   z-index 0
   pointer-events none
-  contain strict
   transform translateZ(0)
-  transition opacity 0.3s ease
 
-.bg-overlay
+  .light-theme &
+    background radial-gradient(1100px 520px at 50% -40px, #fff6ee, transparent 70%), radial-gradient(800px 500px at 0% 100%, rgba(155, 28, 49, 0.10), transparent 70%), radial-gradient(800px 500px at 100% 100%, rgba(200, 160, 74, 0.16), transparent 70%), linear-gradient(135deg, #f6e4da, #fbf1ea 50%, #f2dccf)
+
+  .dark-theme &
+    background radial-gradient(1100px 520px at 50% -40px, rgba(155, 28, 49, 0.28), transparent 70%), radial-gradient(800px 500px at 0% 100%, rgba(110, 15, 34, 0.35), transparent 70%), radial-gradient(800px 500px at 100% 100%, rgba(200, 160, 74, 0.12), transparent 70%), linear-gradient(135deg, #1a0b0e, #140809 50%, #1d0c0f)
+
+.paper-wm
   position fixed
-  inset 0
-  z-index 0
+  left 50%
+  top 55%
+  width min(900px, 110vw)
+  height auto
+  aspect-ratio 1
+  transform translate(-50%, -50%)
+  object-fit contain
   pointer-events none
-  contain strict
-  transform translateZ(0)
-  transition background 0.3s ease
+  z-index 0
+  opacity 0.06
 
-  &.overlay-light
-    background radial-gradient(at 100% 0%, rgba(226, 184, 87, 0.22) 0px, transparent 50%), radial-gradient(at 0% 100%, rgba(155, 28, 49, 0.10) 0px, transparent 50%), #f6efe1
+  .dark-theme &
+    opacity 0.05
 
-  &.overlay-dark
-    background radial-gradient(at 100% 0%, rgba(226, 184, 87, 0.09) 0px, transparent 50%), radial-gradient(at 0% 100%, rgba(155, 28, 49, 0.22) 0px, transparent 50%), #120a0d
-
-.ambient-glows
+/* Khung viền vàng kép bao quanh màn hình (desktop) */
+.paper-frame
   position fixed
-  inset 0
-  z-index 0
+  inset 8px
+  z-index 1
   pointer-events none
-  contain strict
-  transform translateZ(0)
-  transition opacity 0.3s ease
+  border 2px solid var(--ttm-gold)
+  color var(--ttm-gold)
+  opacity 0.85
 
-  &.glows-light
-    opacity 0.6
-    background radial-gradient(55rem 25rem at 20% -5%, rgba(226, 184, 87, 0.28), transparent), radial-gradient(45rem 25rem at 85% 25%, rgba(155, 28, 49, 0.10), transparent)
+  &::after
+    content ''
+    position absolute
+    inset 5px
+    border 1px solid rgba(200, 160, 74, 0.5)
 
-  &.glows-dark
-    opacity 0.45
-    background radial-gradient(55rem 25rem at 20% -5%, rgba(155, 28, 49, 0.28), transparent), radial-gradient(45rem 25rem at 85% 25%, rgba(226, 184, 87, 0.12), transparent)
+  .corner
+    position absolute
+    width 92px
+    height 92px
+
+    &.tl
+      left -2px
+      top -2px
+    &.tr
+      right -2px
+      top -2px
+      transform scaleX(-1)
+    &.bl
+      left -2px
+      bottom -2px
+      transform scaleY(-1)
+    &.br
+      right -2px
+      bottom -2px
+      transform scale(-1, -1)
+
+.petal
+  position fixed
+  z-index 1
+  width 22px
+  height 17px
+  pointer-events none
+  border-radius 80% 0 80% 0
+  background radial-gradient(circle at 30% 30%, #fff, #f6c9cf 60%, #e58fa0)
+  opacity 0.75
+
+  .dark-theme &
+    opacity 0.35
+
+.p1
+  left 9%
+  top 110px
+  transform rotate(20deg)
+.p2
+  right 12%
+  top 150px
+  transform rotate(60deg)
+.p3
+  left 4%
+  bottom 18%
+  transform rotate(40deg)
+  width 16px
+  height 12px
+.p4
+  right 5%
+  bottom 24%
+  transform rotate(-50deg)
 
 .main-content
   position relative
@@ -118,10 +164,15 @@ onMounted(() => {
   flex 1
   display flex
   flex-direction column
+  padding 0 14px 18px
 
 @media (max-width: 767px)
+  .paper-frame,
+  .petal
+    display none
+
   .main-content
-    padding-bottom calc(60px + env(safe-area-inset-bottom))
+    padding 0 0 calc(60px + env(safe-area-inset-bottom))
 
 .page-fade-enter-active,
 .page-fade-leave-active

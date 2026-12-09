@@ -149,7 +149,7 @@ const filteredMembers = computed(() => {
   position relative
   width 100%
   box-sizing border-box
-  min-height calc(100vh - 57px)
+  min-height calc(100vh - var(--nav-h, 57px))
   padding 1.5rem
   border-radius var(--radius-xl, 20px)
   border 1px solid

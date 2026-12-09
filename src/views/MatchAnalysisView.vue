@@ -405,8 +405,8 @@ const processFiles = async (files) => {
         icon: 'error',
         title: 'Lỗi Upload Ảnh',
         text: uploadErr.response?.data?.message || 'Không thể upload ảnh.',
-        background: themeStore.theme === 'light' ? '#ffffff' : '#0d1526',
-        color: themeStore.theme === 'light' ? '#0f172a' : '#ffffff'
+        background: themeStore.theme === 'light' ? '#fffaf5' : '#22100f',
+        color: themeStore.theme === 'light' ? '#2b1216' : '#f6e8d6'
       });
       const idx = form.images.indexOf(newItem);
       if (idx !== -1) form.images.splice(idx, 1);
@@ -422,7 +422,7 @@ const processFiles = async (files) => {
     showConfirmButton: false,
     toast: true,
     position: 'top-end',
-    background: themeStore.theme === 'light' ? '#ffffff' : '#0d1526',
+    background: themeStore.theme === 'light' ? '#fffaf5' : '#22100f',
     color: themeStore.theme === 'light' ? '#b45309' : '#f5c518'
   });
 };
@@ -474,7 +474,7 @@ const handlePaste = async (event) => {
         showConfirmButton: false,
         toast: true,
         position: 'top-end',
-        background: themeStore.theme === 'light' ? '#ffffff' : '#0d1526',
+        background: themeStore.theme === 'light' ? '#fffaf5' : '#22100f',
         color: themeStore.theme === 'light' ? '#b45309' : '#f5c518'
       });
     }
@@ -516,7 +516,7 @@ const handleFileChange = async (event, idx) => {
       showConfirmButton: false,
       toast: true,
       position: 'top-end',
-      background: themeStore.theme === 'light' ? '#ffffff' : '#0d1526',
+      background: themeStore.theme === 'light' ? '#fffaf5' : '#22100f',
       color: themeStore.theme === 'light' ? '#b45309' : '#f5c518'
     });
   } catch (uploadErr) {
@@ -525,8 +525,8 @@ const handleFileChange = async (event, idx) => {
       icon: 'error',
       title: 'Lỗi Upload',
       text: uploadErr.response?.data?.message || 'Không thể upload ảnh.',
-      background: themeStore.theme === 'light' ? '#ffffff' : '#0d1526',
-      color: themeStore.theme === 'light' ? '#0f172a' : '#ffffff'
+      background: themeStore.theme === 'light' ? '#fffaf5' : '#22100f',
+      color: themeStore.theme === 'light' ? '#2b1216' : '#f6e8d6'
     });
   } finally {
     targetItem.uploading = false;
@@ -559,7 +559,7 @@ const handleSubmit = async () => {
       text: 'Đã lưu dữ liệu trận đấu.',
       timer: 1500,
       showConfirmButton: false,
-      background: themeStore.theme === 'light' ? '#ffffff' : '#0d1526',
+      background: themeStore.theme === 'light' ? '#fffaf5' : '#22100f',
       color: themeStore.theme === 'light' ? '#b45309' : '#f5c518'
     });
 
@@ -571,8 +571,8 @@ const handleSubmit = async () => {
       icon: 'error',
       title: 'Lỗi',
       text: msg,
-      background: themeStore.theme === 'light' ? '#ffffff' : '#0d1526',
-      color: themeStore.theme === 'light' ? '#0f172a' : '#ffffff'
+      background: themeStore.theme === 'light' ? '#fffaf5' : '#22100f',
+      color: themeStore.theme === 'light' ? '#2b1216' : '#f6e8d6'
     });
   } finally {
     isSubmitting.value = false;
@@ -588,8 +588,8 @@ const deleteRecord = async (id) => {
     confirmButtonText: 'Đồng ý xóa',
     cancelButtonText: 'Hủy',
     confirmButtonColor: '#ef5757',
-    background: themeStore.theme === 'light' ? '#ffffff' : '#0d1526',
-    color: themeStore.theme === 'light' ? '#0f172a' : '#ffffff'
+    background: themeStore.theme === 'light' ? '#fffaf5' : '#22100f',
+    color: themeStore.theme === 'light' ? '#2b1216' : '#f6e8d6'
   });
 
   if (!confirm.isConfirmed) return;
@@ -620,7 +620,7 @@ onMounted(() => {
 <style lang="stylus" scoped>
 .match-analysis-container
   position relative
-  min-height calc(100vh - 57px)
+  min-height calc(100vh - var(--nav-h, 57px))
   padding 1.5rem
   max-width 80rem
   margin 0 auto

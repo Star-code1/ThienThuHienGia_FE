@@ -189,7 +189,7 @@ const handleSubmit = () => {
   justify-content center
   padding 1rem
   user-select none
-  font-family 'Lora', serif
+  font-family var(--font-heading)
 
 .modal-card
   position relative

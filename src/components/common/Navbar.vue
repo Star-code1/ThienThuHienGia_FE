@@ -12,10 +12,13 @@ header.navbar-header(
       span.menu-text Bảng Chức Năng
 
     RouterLink.brand-link(to="/")
-      img.brand-logo(src="/assets/img/logo-96.webp" alt="Thiên Thư Môn" width="36" height="36")
       .brand-text
         h1.brand-title THIÊN THƯ MÔN
         span.brand-subtitle QUẢN TRỊ TIÊN MÔN
+
+  //- Logo không nền ở giữa, như đầu poster
+  RouterLink.brand-center(to="/" title="Trang chủ")
+    img.brand-logo(src="/assets/img/logo-nobg-256.webp" alt="Thiên Thư Môn" width="96" height="96")
 
   //- Right Section: Server Time & Discord User Login
   .nav-right
@@ -158,181 +161,163 @@ onUnmounted(() => {
 </script>
 
 <style lang="stylus" scoped>
+/* Đầu trang kiểu poster: trái tiêu đề · giữa logo · phải thời khắc & đệ tử */
 .navbar-header
   position relative
   z-index 30
-  padding 0.75rem 1.5rem
-  display flex
+  margin 18px 18px 0
+  padding 0.55rem 1.25rem
+  display grid
+  grid-template-columns 1fr auto 1fr
   align-items center
-  justify-content space-between
   gap 1rem
   user-select none
   background var(--color-surface)
-  border-bottom 1px solid var(--color-border)
-  box-shadow var(--shadow-sm)
-  backdrop-filter blur(8px)
+  border 1px solid var(--frame-line)
+  box-shadow var(--shadow-md)
+
+  &::after
+    content ''
+    position absolute
+    left 0
+    right 0
+    bottom -6px
+    height 2px
+    background linear-gradient(90deg, transparent, var(--ttm-gold) 18%, var(--ttm-gold) 82%, transparent)
+    pointer-events none
 
 .nav-left
   display flex
   align-items center
-  gap 0.85rem
+  gap 0.9rem
+  min-width 0
 
 .menu-btn
-  padding 0.5rem 0.95rem
-  border-radius var(--radius-full, 9999px)
-  font-size 0.75rem
-  font-weight 600
+  padding 0.45rem 0.9rem
+  border-radius var(--radius-sm)
+  font-size 0.9rem
+  font-weight 700
+  letter-spacing 0.08em
   cursor pointer
   display flex
   align-items center
   gap 0.5rem
-  font-family var(--font-body)
-  background var(--color-brand)
-  color #ffffff
-  border 1px solid transparent
+  font-family var(--font-heading)
+  background var(--ribbon-bg)
+  color var(--ttm-gold-2)
+  border 1px solid var(--ttm-gold)
   box-shadow var(--shadow-sm)
-  transition all 0.2s ease
+  transition filter 0.2s ease, transform 0.2s ease
+  flex-shrink 0
 
   &:hover
-    background var(--color-brand-hover)
+    filter brightness(1.15)
     transform translateY(-1px)
-    box-shadow var(--shadow-md)
-
-  &:active
-    transform translateY(0)
 
 .menu-icon
-  font-size 0.9rem
-
-@media (max-width: 639px)
-  .menu-text
-    display none
-  .brand-subtitle
-    display none !important
-  .brand-title
-    white-space nowrap
-  .theme-label
-    display none
-  .theme-toggle-btn
-    display none !important
-  .navbar-header
-    padding 0.6rem 0.75rem
-    gap 0.4rem
-  .arrow-down
-    display none
-  .nav-right
-    gap 0.4rem
-    flex-shrink 0
-  .nav-left
-    min-width 0
-  .brand-link
-    min-width 0
-    gap 0.5rem
-  .brand-title
-    font-size 0.95rem
-  .login-btn .btn-text
-    display none
+  font-size 0.95rem
 
 .brand-link
   display flex
   align-items center
-  gap 0.75rem
   text-decoration none
-
-.brand-logo
-  width 2.25rem
-  height 2.25rem
-  border-radius 50%
-  object-fit cover
-  flex-shrink 0
-  border 1.5px solid var(--color-gold-leaf)
-  box-shadow 0 0 0 2px rgba(226, 184, 87, 0.18), var(--shadow-sm)
+  min-width 0
 
 .brand-title
-  font-size 1.1rem
-  font-weight 800
-  letter-spacing 0.03em
-  text-transform uppercase
-  font-family var(--font-heading)
-  color var(--color-text)
   margin 0
+  font-family var(--font-heading)
+  font-size 1.6rem
+  font-weight 700
+  letter-spacing 0.06em
+  line-height 1.1
+  color var(--color-brand)
+  white-space nowrap
+  border-bottom 2px solid var(--ttm-gold)
+  padding-bottom 2px
+  display inline-block
+
+  .nav-light &
+    color var(--ttm-wine)
 
 .brand-subtitle
-  font-size 0.72rem
-  letter-spacing 0.12em
-  text-transform uppercase
-  font-family var(--font-body)
-  font-weight 600
-  color var(--color-brand)
   display block
-  margin-top 0.1rem
+  margin-top 3px
+  font-family var(--font-heading)
+  font-size 0.85rem
+  font-weight 700
+  letter-spacing 0.18em
+  text-transform uppercase
+  color var(--color-text-secondary)
+
+/* Logo giữa — tràn xuống dưới thanh như poster */
+.brand-center
+  display block
+  margin -6px 0 -34px
+  line-height 0
+  position relative
+  z-index 2
+
+.brand-logo
+  width 96px
+  height 96px
+  object-fit contain
+  filter drop-shadow(0 6px 12px rgba(110, 15, 34, 0.35))
+  transition transform 0.25s ease
+
+  .brand-center:hover &
+    transform scale(1.04) rotate(-2deg)
 
 .nav-right
   display flex
   align-items center
+  justify-content flex-end
   gap 0.75rem
+  min-width 0
 
 .server-time
   display none
   flex-direction column
   align-items flex-end
   text-align right
-  font-family var(--font-body)
 
 @media (min-width: 1280px)
   .server-time
     display flex
 
 .time-label
-  font-size 0.72rem
-  text-transform uppercase
+  font-family var(--font-heading)
+  font-size 0.85rem
   font-weight 700
-  letter-spacing 0.1em
+  letter-spacing 0.14em
+  text-transform uppercase
   color var(--color-text-secondary)
 
 .time-value
-  font-size 0.85rem
-  font-family monospace
+  font-family var(--font-heading)
+  font-size 1.15rem
   font-weight 700
-  letter-spacing 0.05em
+  letter-spacing 0.08em
   color var(--color-brand)
 
 .theme-toggle-btn
-  padding 0.45rem 0.85rem
-  border-radius var(--radius-full, 9999px)
-  font-size 0.75rem
-  font-weight 600
+  padding 0.4rem 0.8rem
+  border-radius var(--radius-sm)
+  font-size 0.9rem
+  font-weight 700
+  letter-spacing 0.05em
   cursor pointer
   display flex
   align-items center
   gap 0.4rem
-  font-family var(--font-body)
+  font-family var(--font-heading)
   background var(--color-bg-subtle)
   color var(--color-text)
-  border 1px solid var(--color-border)
-  box-shadow var(--shadow-sm)
-  transition all 0.2s ease
+  border 1px solid var(--frame-line)
+  transition border-color 0.2s ease, color 0.2s ease
 
   &:hover
-    transform translateY(-1px)
-    box-shadow var(--shadow-md)
-    border-color var(--color-brand)
-
-  .nav-light &
-    background #f3e3c0
-    border-color #e0c68a
-    color #7a1426
-
-    &:hover
-      background #ecd49e
-
-  .nav-dark &
-    background #2a1a1e
-    border-color #4a2a30
-    color #e2b857
-
-    &:hover
-      background #3a2227
+    border-color var(--ttm-gold)
+    color var(--color-brand)
 
 .user-section
   position relative
@@ -341,42 +326,27 @@ onUnmounted(() => {
   display flex
   align-items center
   gap 0.5rem
-  padding 0.35rem
-  padding-right 0.75rem
-  border-radius 0.75rem
+  padding 0.3rem 0.7rem 0.3rem 0.3rem
+  border-radius var(--radius-sm)
   cursor pointer
-  transition all 0.2s ease
+  background var(--color-surface)
+  border 1px solid var(--frame-line)
+  color var(--color-text)
+  transition border-color 0.2s ease
 
-  .nav-light &
-    background #fffaf0
-    border 1px solid #e0d0b0
-
-    &:hover
-      border-color #9b1c31
-
-  .nav-dark &
-    background #1f1216
-    border 1px solid #3d2428
-
-    &:hover
-      border-color rgba(245, 197, 24, 0.6)
+  &:hover
+    border-color var(--ttm-gold)
 
 .user-avatar
-  width 1.75rem
-  height 1.75rem
-  border-radius 0.5rem
+  width 2rem
+  height 2rem
+  border-radius 50%
   object-fit cover
-
-  .nav-light &
-    border 1px solid rgba(180, 83, 9, 0.5)
-
-  .nav-dark &
-    border 1px solid rgba(245, 197, 24, 0.5)
+  border 2px solid var(--ttm-gold)
 
 .user-info
   text-align left
   display none
-  font-family 'Lora', serif
 
 @media (min-width: 640px)
   .user-info
@@ -388,52 +358,42 @@ onUnmounted(() => {
   gap 0.35rem
 
 .user-name
-  font-size 0.75rem
+  font-size 0.8rem
   font-weight 700
-  max-width 110px
+  max-width 120px
   white-space nowrap
   overflow hidden
   text-overflow ellipsis
-  line-height 1.2
-
-  .nav-light &
-    color #2a191c
-
-  .nav-dark &
-    color #ffffff
+  line-height 1.25
+  color var(--color-text)
 
 .role-badge
-  font-size 0.72rem
-  padding 0.1rem 0.35rem
-  border-radius 0.25rem
+  font-size 0.68rem
+  padding 0.05rem 0.35rem
+  border-radius var(--radius-xs)
   font-weight 700
   flex-shrink 0
+  border 1px solid
 
   &.role-duong-gia
-    background rgba(245, 197, 24, 0.2)
-    color #b45309
-    border 1px solid rgba(180, 83, 9, 0.4)
+    background rgba(200, 160, 74, 0.18)
+    color #8a5a10
+    border-color rgba(200, 160, 74, 0.6)
     .nav-dark &
-      color #f5c518
-      border-color rgba(245, 197, 24, 0.4)
+      color var(--ttm-gold-2)
 
   &.role-duong-chu
-    background rgba(56, 189, 248, 0.2)
-    color #0284c7
-    border 1px solid rgba(2, 132, 199, 0.4)
+    background rgba(155, 28, 49, 0.12)
+    color var(--ttm-crimson)
+    border-color rgba(155, 28, 49, 0.4)
     .nav-dark &
-      color #38bdf8
-      border-color rgba(56, 189, 248, 0.4)
+      color #f0a0ad
+      border-color rgba(240, 160, 173, 0.4)
 
   &.role-bang-chung
-    .nav-light &
-      background #e2e8f0
-      color #693f45
-      border 1px solid #cbd5e1
-    .nav-dark &
-      background #3b2327
-      color #94a3b8
-      border 1px solid #553338
+    background var(--color-bg-subtle)
+    color var(--color-muted)
+    border-color var(--color-border-subtle)
 
 .user-class
   font-size 0.72rem
@@ -444,45 +404,39 @@ onUnmounted(() => {
   margin-top 0.1rem
 
 .class-icon
-  width 0.75rem
-  height 0.75rem
+  width 0.8rem
+  height 0.8rem
   object-fit contain
   display inline-block
 
 .arrow-down
-  font-size 0.72rem
-  margin-left 0.25rem
-
-  .nav-light &
-    color #8b535c
-
-  .nav-dark &
-    color #94a3b8
+  font-size 0.65rem
+  margin-left 0.2rem
+  color var(--color-muted)
 
 .user-dropdown
   position absolute
   right 0
   top 100%
-  margin-top 0.35rem
-  width 14rem
-  border-radius 0.75rem
+  margin-top 0.5rem
+  width 15rem
   padding 0.65rem
   z-index 50
-  font-family 'Lora', serif
+  background var(--color-surface)
+  border 1px solid var(--frame-line)
+  box-shadow var(--shadow-lg)
 
-  .nav-light &
-    background #ffffff
-    border 1px solid #cbd5e1
-    box-shadow 0 10px 25px rgba(0, 0, 0, 0.1)
-
-  .nav-dark &
-    background #190f10
-    border 1px solid #4d2e33
-    box-shadow 0 15px 30px rgba(0, 0, 0, 0.5)
+  &::after
+    content ''
+    position absolute
+    inset 4px
+    border 1px solid var(--frame-line)
+    opacity 0.5
+    pointer-events none
 
 .dropdown-header
   padding 0.5rem
-  border-bottom 1px solid rgba(148, 163, 184, 0.2)
+  border-bottom 1px solid var(--color-border-subtle)
   margin-bottom 0.5rem
 
 .flex-row-between
@@ -503,107 +457,117 @@ onUnmounted(() => {
 
 .label-sub
   font-size 0.72rem
-
-  .nav-light &
-    color #8b535c
-
-  .nav-dark &
-    color #94a3b8
+  color var(--color-muted)
 
 .user-name-highlight
-  font-size 0.75rem
+  font-family var(--font-heading)
+  font-size 1.05rem
   font-weight 700
   display block
-
-  .nav-light &
-    color #b45309
-
-  .nav-dark &
-    color #f5c518
+  color var(--color-brand)
 
 .class-pill
   font-size 0.72rem
   font-weight 700
   padding 0.1rem 0.5rem
-  border-radius 9999px
+  border-radius var(--radius-xs)
   border 1px solid
   display flex
   align-items center
   gap 0.25rem
 
 .dropdown-link
+  position relative
+  z-index 1
   width 100%
   text-align left
   padding 0.5rem 0.65rem
-  border-radius 0.5rem
-  font-size 0.75rem
+  border-radius var(--radius-xs)
+  font-size 0.8rem
   font-weight 600
+  font-family var(--font-body)
   display flex
   align-items center
   justify-content space-between
-  margin-bottom 0.25rem
+  margin-bottom 0.2rem
   text-decoration none
   background none
   border none
   cursor pointer
-  transition all 0.15s ease
-
-  .nav-light &
-    color #2a191c
-
-    &:hover
-      background #f1f5f9
-      color #b45309
-
-  .nav-dark &
-    color #e2e8f0
-
-    &:hover
-      background #3b2327
-      color #f5c518
-
-.theme-status-tag
-  font-size 0.72rem
-  padding 0.1rem 0.35rem
-  border-radius 0.25rem
-  font-weight 700
-
-  &.tag-dark
-    background rgba(245, 197, 24, 0.2)
-    color #f5c518
-
-  &.tag-light
-    background #f59e0b
-    color #ffffff
-
-.logout-btn
-  color #ef4444 !important
+  color var(--color-text)
+  transition background 0.15s ease, color 0.15s ease
 
   &:hover
-    background rgba(239, 68, 68, 0.15) !important
-    color #dc2626 !important
+    background var(--color-bg-subtle)
+    color var(--color-brand)
+
+.theme-status-tag
+  font-size 0.68rem
+  padding 0.05rem 0.35rem
+  border-radius var(--radius-xs)
+  font-weight 700
+  border 1px solid var(--frame-line)
+  color var(--color-brand)
+
+.logout-btn
+  color var(--color-rose-light) !important
+
+  .nav-dark &
+    color var(--color-rose-dark) !important
+
+  &:hover
+    background rgba(194, 51, 77, 0.1) !important
 
 .login-btn
-  background linear-gradient(to right, #5865F2, #404EED)
-  border 1px solid rgba(88, 101, 242, 0.6)
-  color #ffffff
-  padding 0.35rem 0.85rem
-  border-radius 0.75rem
-  font-size 0.75rem
+  background var(--ribbon-bg)
+  border 1px solid var(--ttm-gold)
+  color var(--ttm-gold-2)
+  padding 0.45rem 0.9rem
+  border-radius var(--radius-sm)
+  font-size 0.9rem
   font-weight 700
+  letter-spacing 0.05em
   display flex
   align-items center
   gap 0.5rem
   cursor pointer
-  transition all 0.2s ease
-  font-family 'Lora', serif
+  font-family var(--font-heading)
+  transition filter 0.2s ease, transform 0.2s ease
 
   &:hover
-    filter brightness(1.1)
-    transform scale(1.02)
+    filter brightness(1.15)
+    transform translateY(-1px)
 
-@media (max-width: 639px)
-  .btn-text
+/* ---- Tablet ---- */
+@media (max-width: 1023px)
+  .brand-subtitle
+    display none
+  .brand-title
+    font-size 1.3rem
+
+/* ---- Điện thoại ---- */
+@media (max-width: 767px)
+  .navbar-header
+    margin 0
+    padding 0.45rem 0.7rem
+    gap 0.4rem
+    border-width 0 0 1px
+  .menu-text
+    display none
+  .brand-link
+    display none
+  .brand-center
+    margin -2px 0 -22px
+  .brand-logo
+    width 64px
+    height 64px
+  .theme-toggle-btn
+    display none !important
+  .arrow-down
+    display none
+  .nav-right
+    gap 0.4rem
+  .login-btn .btn-text
     display none
 
 .dropdown-enter-active, .dropdown-leave-active

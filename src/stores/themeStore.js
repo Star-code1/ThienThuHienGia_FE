@@ -2,9 +2,9 @@ import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
 export const useThemeStore = defineStore('theme', () => {
-  // Saved theme or default to 'dark'
+  // Mặc định Bạch Nhật (sáng) — đồng bộ poster
   const savedTheme = localStorage.getItem('ttm_theme');
-  const theme = ref(savedTheme || 'dark');
+  const theme = ref(savedTheme || 'light');
 
   const applyTheme = (newTheme) => {
     theme.value = newTheme;

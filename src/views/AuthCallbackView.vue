@@ -96,13 +96,13 @@ onMounted(async () => {
 <style lang="stylus" scoped>
 .callback-container
   position relative
-  min-height calc(100vh - 57px)
+  min-height calc(100vh - var(--nav-h, 57px))
   display flex
   align-items center
   justify-content center
   padding 1.5rem
   user-select none
-  font-family 'Lora', serif
+  font-family var(--font-heading)
 
 .auth-card
   position relative

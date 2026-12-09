@@ -16,7 +16,7 @@ Teleport(to="body")
       //- Header Menu
       .drawer-header
         .brand-group
-          .brand-logo 📜
+          img.brand-logo(src="/assets/img/logo-nobg-96.webp" alt="Thiên Thư Môn" width="52" height="52")
           .brand-info
             h2.brand-title THIÊN THƯ MÔN
             span.brand-subtitle THIÊN THƯ QUYẾT BẢNG
@@ -198,8 +198,8 @@ const isActive = (path) => {
   position fixed
   inset 0
   z-index 50
-  background rgba(10, 4, 6, 0.55)
-  backdrop-filter blur(4px)
+  background rgba(43, 18, 22, 0.5)
+  backdrop-filter blur(3px)
 
 .drawer-box
   position fixed
@@ -207,107 +207,91 @@ const isActive = (path) => {
   bottom 0
   z-index 50
   width 20rem
+  max-width 88vw
   display flex
   flex-direction column
-  justify-content space-between
   user-select none
   font-family var(--font-body)
-  background var(--color-surface)
   color var(--color-text)
-  box-shadow var(--shadow-lg)
+  box-shadow var(--shadow-modal)
+
+  &.drawer-light
+    background radial-gradient(500px 300px at 50% -60px, #fff6ee, transparent 70%), linear-gradient(160deg, #f6e4da, #fbf1ea 55%, #f2dccf)
+
+  &.drawer-dark
+    background radial-gradient(500px 300px at 50% -60px, rgba(155, 28, 49, 0.3), transparent 70%), linear-gradient(160deg, #1a0b0e, #140809 55%, #1d0c0f)
 
   &.pos-left
     left 0
-    border-right 1px solid var(--color-border)
+    border-right 3px double var(--ttm-gold)
 
   &.pos-right
     right 0
-    border-left 1px solid var(--color-border)
+    border-left 3px double var(--ttm-gold)
 
+/* Đầu: logo + tên môn, như poster */
 .drawer-header
-  padding 1.25rem
-  border-bottom 1px solid var(--color-border)
-  background var(--color-bg-subtle)
+  padding 1rem 1.1rem 0.9rem
   display flex
   align-items center
   justify-content space-between
+  border-bottom 2px solid var(--ttm-gold)
+  background var(--ribbon-bg)
 
 .brand-group
   display flex
   align-items center
-  gap 0.75rem
+  gap 0.6rem
 
 .brand-logo
-  width 2.5rem
-  height 2.5rem
-  border-radius var(--radius-md, 12px)
-  display flex
-  align-items center
-  justify-content center
-  font-size 1.25rem
-  background var(--color-surface)
-  border 1px solid var(--color-border)
-  box-shadow var(--shadow-sm)
+  width 48px
+  height 48px
+  flex-shrink 0
+  object-fit contain
+  filter drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35))
 
 .brand-title
-  font-size 1.05rem
-  font-weight 700
-  letter-spacing 0.05em
-  text-transform uppercase
-  font-family var(--font-heading)
-  color var(--color-text)
   margin 0
+  font-family var(--font-heading)
+  font-size 1.2rem
+  font-weight 700
+  letter-spacing 0.06em
+  white-space nowrap
+  color var(--ttm-gold-2)
 
 .brand-subtitle
-  font-size 0.72rem
-  letter-spacing 0.05em
-  text-transform uppercase
-  font-family var(--font-heading)
   display block
-  margin-top 0.1rem
-  color var(--color-brand)
+  font-family var(--font-heading)
+  font-size 0.68rem
+  font-weight 700
+  letter-spacing 0.12em
+  white-space nowrap
+  text-transform uppercase
+  color #f1c9cf
 
 .close-btn
   width 2rem
   height 2rem
-  border-radius 0.5rem
   display flex
   align-items center
   justify-content center
   cursor pointer
-  transition all 0.2s ease
+  border-radius var(--radius-xs)
+  background transparent
+  border 1px solid rgba(240, 213, 138, 0.55)
+  color var(--ttm-gold-2)
+  transition background 0.2s ease
 
-  .drawer-light &
-    background var(--color-bg-subtle)
-    border 1px solid var(--color-border)
-    color var(--color-muted)
-    &:hover
-      background #e2e8f0
-      color var(--color-text)
-
-  .drawer-dark &
-    background #2a191c
-    border 1px solid #3b2327
-    color var(--color-text-secondary)
-    &:hover
-      color #ffffff
-      border-color var(--color-brand)
+  &:hover
+    background rgba(240, 213, 138, 0.15)
 
 .settings-bar
-  padding 0.65rem 1.25rem
-  border-bottom 1px solid
+  padding 0.6rem 1.1rem
   display flex
   flex-direction column
-  gap 0.5rem
+  gap 0.45rem
   font-size 0.75rem
-
-  .drawer-light &
-    background var(--color-bg-subtle)
-    border-color var(--color-border)
-
-  .drawer-dark &
-    background #100a0b
-    border-color #331f22
+  border-bottom 1px solid var(--frame-line)
 
 .setting-row
   display flex
@@ -315,77 +299,52 @@ const isActive = (path) => {
   justify-content space-between
 
   &.setting-border-top
-    padding-top 0.4rem
-    border-top 1px solid
-    .drawer-light &
-      border-color var(--color-border)
-    .drawer-dark &
-      border-color rgba(19, 31, 51, 0.6)
+    padding-top 0.45rem
+    border-top 1px dashed var(--frame-line)
 
 .setting-label
-  font-size 0.72rem
-  font-weight 600
-
-  .drawer-light &
-    color var(--color-muted)
-
-  .drawer-dark &
-    color var(--color-text-secondary)
+  font-family var(--font-heading)
+  font-size 0.9rem
+  font-weight 700
+  letter-spacing 0.05em
+  color var(--color-text-secondary)
 
 .btn-group-sm
   display flex
-  padding 0.15rem
-  border-radius 0.5rem
-  border 1px solid
-
-  .drawer-light &
-    background var(--color-surface)
-    border-color var(--color-border)
-
-  .drawer-dark &
-    background #2a191c
-    border-color #3b2327
+  padding 2px
+  border 1px solid var(--frame-line)
+  background var(--color-surface)
+  border-radius var(--radius-sm)
 
 .setting-btn
   padding 0.15rem 0.5rem
   font-size 0.72rem
   font-weight 600
-  border-radius 0.25rem
+  font-family var(--font-body)
+  border-radius var(--radius-xs)
   border none
   cursor pointer
   transition all 0.15s ease
 
-  &.btn-active
-    background var(--color-brand)
-    color #ffffff
-
-  &.btn-dark-active
-    background rgba(245, 197, 24, 0.2)
-    color #f5c518
-    border 1px solid rgba(245, 197, 24, 0.4)
-
+  &.btn-active,
+  &.btn-dark-active,
   &.btn-light-active
-    background #f59e0b
-    color #ffffff
+    background var(--ribbon-bg)
+    color var(--ttm-gold-2)
 
   &.btn-inactive
     background transparent
+    color var(--color-muted)
 
-    .drawer-light &
-      color var(--color-muted)
-      &:hover
-        color var(--color-text)
+    &:hover
+      color var(--color-brand)
 
-    .drawer-dark &
-      color var(--color-text-secondary)
-      &:hover
-        color #ffffff
-
+/* Danh mục */
 .drawer-nav
-  padding 1rem
+  padding 0.9rem 1rem
   display flex
   flex-direction column
-  gap 0.5rem
+  gap 0.45rem
   overflow-y auto
   flex 1
 
@@ -393,57 +352,40 @@ const isActive = (path) => {
   position relative
   display flex
   align-items center
-  gap 0.85rem
-  padding 0.75rem 1rem
-  border-radius 0.75rem
-  border 1px solid
+  gap 0.8rem
+  padding 0.6rem 0.85rem
+  border 1px solid var(--frame-line)
+  border-radius var(--radius-xs)
   text-decoration none
-  transition all 0.2s ease
+  background var(--color-surface)
+  color var(--color-text)
+  transition border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease
   overflow hidden
 
+  &.link-inactive:hover
+    border-color var(--ttm-gold)
+    transform translateX(2px)
+    box-shadow var(--shadow-sm)
+
   &.link-active
-    .drawer-light &
-      background linear-gradient(to right, rgba(37, 99, 235, 0.1), rgba(59, 130, 246, 0.05))
-      border-color var(--color-brand)
-      color var(--color-brand)
+    background var(--ribbon-bg)
+    border-color var(--ttm-gold)
+    color var(--ttm-gold-2)
+    box-shadow var(--shadow-md)
 
-    .drawer-dark &
-      background linear-gradient(to right, rgba(29, 78, 216, 0.3), rgba(59, 130, 246, 0.1))
-      border-color var(--color-brand)
-      color #ffffff
-      box-shadow 0 0 15px rgba(59, 130, 246, 0.2)
-
-  &.link-inactive
-    .drawer-light &
-      background var(--color-surface)
-      border-color var(--color-border)
-      color var(--color-text-secondary)
-      &:hover
-        background var(--color-bg-subtle)
-        border-color var(--color-border)
-        color var(--color-text)
-
-    .drawer-dark &
-      background rgba(10, 16, 29, 0.6)
-      border-color #331f22
-      color var(--color-text-secondary)
-      &:hover
-        background #2d1b1e
-        border-color #663d43
-        color #ffffff
+    .link-desc
+      color #f1c9cf
 
 .active-indicator
   position absolute
   left 0
-  top 0.5rem
-  bottom 0.5rem
+  top 0
+  bottom 0
   width 4px
-  border-top-right-radius 4px
-  border-bottom-right-radius 4px
-  background var(--color-brand)
+  background var(--ttm-gold)
 
 .link-icon
-  font-size 1.25rem
+  font-size 1.2rem
   flex-shrink 0
 
 .link-content
@@ -454,66 +396,48 @@ const isActive = (path) => {
   display flex
   align-items center
   justify-content space-between
+  gap 0.4rem
 
 .link-title
+  font-family var(--font-heading)
   font-weight 700
-  font-size 0.85rem
+  font-size 1.05rem
+  letter-spacing 0.03em
 
 .item-badge
-  font-size 0.72rem
-  padding 0.1rem 0.4rem
-  border-radius 9999px
-  font-weight 800
+  font-size 0.62rem
+  padding 0.05rem 0.4rem
+  border-radius var(--radius-xs)
+  font-weight 700
+  letter-spacing 0.08em
   text-transform uppercase
+  background rgba(200, 160, 74, 0.18)
+  color #8a5a10
+  border 1px solid rgba(200, 160, 74, 0.55)
 
-  .drawer-light &
-    background #f3e3c0
-    color #9b1c31
-    border 1px solid #ecd49e
-
-  .drawer-dark &
-    background rgba(245, 197, 24, 0.2)
-    color #f5c518
-    border 1px solid rgba(245, 197, 24, 0.3)
+  .drawer-dark &,
+  .link-active &
+    color var(--ttm-gold-2)
 
 .link-desc
-  font-size 0.72rem
   display block
-  margin-top 0.15rem
+  margin-top 0.1rem
+  font-size 0.72rem
+  font-style italic
+  color var(--color-muted)
   white-space nowrap
   overflow hidden
   text-overflow ellipsis
 
-  .drawer-light &
-    color var(--color-muted)
-
-  .drawer-dark &
-    color var(--color-muted)
-
+/* Chân */
 .drawer-footer
-  padding 1rem
-  border-top 1px solid
-
-  .drawer-light &
-    background var(--color-bg-subtle)
-    border-color var(--color-border)
-
-  .drawer-dark &
-    background #120b0c
-    border-color #3e2529
+  padding 0.9rem 1rem
+  border-top 2px solid var(--ttm-gold)
 
 .user-card
-  padding 0.75rem
-  border-radius 0.75rem
-  border 1px solid
-
-  .drawer-light &
-    background var(--color-surface)
-    border-color var(--color-border)
-
-  .drawer-dark &
-    background #201315
-    border-color #42282c
+  padding 0.7rem
+  border 1px solid var(--frame-line)
+  background var(--color-surface)
 
 .user-main-row
   display flex
@@ -523,117 +447,85 @@ const isActive = (path) => {
 .user-avatar-group
   display flex
   align-items center
-  gap 0.65rem
+  gap 0.6rem
 
 .avatar-img
-  width 2.25rem
-  height 2.25rem
-  border-radius 0.5rem
+  width 2.3rem
+  height 2.3rem
+  border-radius 50%
   object-fit cover
-
-  .drawer-light &
-    border 1px solid rgba(180, 83, 9, 0.5)
-
-  .drawer-dark &
-    border 1px solid rgba(245, 197, 24, 0.5)
+  border 2px solid var(--ttm-gold)
 
 .user-name
-  font-size 0.75rem
-  font-weight 700
   display block
-  max-width 120px
+  max-width 130px
+  font-size 0.8rem
+  font-weight 700
   white-space nowrap
   overflow hidden
   text-overflow ellipsis
-
-  .drawer-light &
-    color var(--color-text)
-
-  .drawer-dark &
-    color #ffffff
+  color var(--color-text)
 
 .user-class
+  display block
   font-size 0.72rem
   font-weight 600
-  display block
-  color #10b981
+  color var(--color-muted)
 
 .profile-btn
   padding 0.25rem 0.65rem
-  border-radius 0.5rem
-  font-size 0.72rem
+  font-family var(--font-heading)
+  font-size 0.85rem
   font-weight 700
+  letter-spacing 0.05em
   text-decoration none
-  transition all 0.15s ease
+  border-radius var(--radius-xs)
+  background var(--ribbon-bg)
+  color var(--ttm-gold-2)
+  border 1px solid var(--ttm-gold)
 
-  .drawer-light &
-    background var(--color-brand-subtle)
-    color var(--color-brand)
-    border 1px solid var(--color-brand-subtle)
-    &:hover
-      background var(--color-brand-subtle)
-
-  .drawer-dark &
-    background #3b2327
-    color var(--color-brand)
-    border 1px solid #59353b
-    &:hover
-      background #563439
+  &:hover
+    filter brightness(1.15)
 
 .user-sub-row
   display flex
   align-items center
   justify-content space-between
   font-size 0.72rem
-  padding-top 0.4rem
-  margin-top 0.4rem
-  border-top 1px solid
-
-  .drawer-light &
-    border-color var(--color-border)
-
-  .drawer-dark &
-    border-color #331f22
+  padding-top 0.45rem
+  margin-top 0.45rem
+  border-top 1px dashed var(--frame-line)
 
 .sub-label
-  .drawer-light &
-    color var(--color-muted)
-
-  .drawer-dark &
-    color var(--color-text-secondary)
+  color var(--color-muted)
 
 .role-value
   font-weight 700
+  color var(--color-text-secondary)
 
-  &.role-duong-gia
-    color #9b1c31
-    .drawer-dark &
-      color #f5c518
-
+  &.role-duong-gia,
   &.role-duong-chu
     color var(--color-brand)
-    .drawer-dark &
-      color var(--color-brand)
 
 .discord-login-btn
   width 100%
   padding 0.65rem
-  background linear-gradient(to right, #5865F2, #404EED)
-  color #ffffff
+  background var(--ribbon-bg)
+  color var(--ttm-gold-2)
+  font-family var(--font-heading)
   font-weight 700
-  font-size 0.75rem
-  border-radius 0.75rem
-  border none
+  font-size 1rem
+  letter-spacing 0.06em
+  border 1px solid var(--ttm-gold)
+  border-radius var(--radius-sm)
   cursor pointer
   display flex
   align-items center
   justify-content center
   gap 0.5rem
-  transition all 0.2s ease
-  box-shadow 0 0 15px rgba(88, 101, 242, 0.3)
 
   &:hover
-    filter brightness(1.1)
+    filter brightness(1.15)
 
 .fade-enter-active, .fade-leave-active
   transition opacity 0.2s ease

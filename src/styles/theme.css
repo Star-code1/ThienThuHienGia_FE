@@ -1,50 +1,63 @@
-/* src/styles/theme.css - Modern Soft Pastel & Rounded Design Tokens */
+/* src/styles/theme.css — "Thiên Thư Quyển" design tokens
+   Đồng bộ ngôn ngữ thị giác với poster xuất danh sách lineup:
+   nền giấy hồng-kem, khung viền vàng kép, băng rôn đỏ rượu, chữ Cormorant Garamond / Noto Serif. */
 :root {
+  /* 0. BẢNG MÀU GỐC (giống PosterTemplate) */
+  --ttm-wine: #6e0f22;
+  --ttm-crimson: #9b1c31;
+  --ttm-crimson-2: #a3213a;
+  --ttm-gold: #c8a04a;
+  --ttm-gold-2: #f0d58a;
+  --ttm-paper: #fffaf5;
+  --ttm-ink: #2b1216;
+  --ttm-mute: #9a7a6c;
+  --ttm-petal: #e58fa0;
+
   /* 1. MÀU NỀN & BỀ MẶT */
-  --color-bg-light: #f6efe1;
-  --color-bg-dark: #120a0d;
-  --color-surface-light: #fffaf0;
-  --color-surface-dark: #1f1216;
-  --color-bg-subtle-light: #efe4cf;
-  --color-bg-subtle-dark: #190e12;
+  --color-bg-light: #f8ece6;
+  --color-bg-dark: #14090b;
+  --color-surface-light: #fffaf5;
+  --color-surface-dark: #22100f;
+  --color-bg-subtle-light: #f6e6dc;
+  --color-bg-subtle-dark: #1a0c0e;
 
   /* 2. ĐƯỜNG VIỀN & CHỮ */
-  --color-border-light: #e0d0b0;
-  --color-border-dark: #3d2428;
-  --color-border-subtle-light: #ece0c6;
-  --color-border-subtle-dark: #2a1a1e;
+  --color-border-light: #dcc08a;
+  --color-border-dark: #5c4122;
+  --color-border-subtle-light: #ecdcbc;
+  --color-border-subtle-dark: #3a2418;
 
-  --color-text-light: #2a1a14;
-  --color-text-dark: #f6ecdc;
-  --color-text-secondary-light: #5e4a3e;
-  --color-text-secondary-dark: #c9b8a4;
-  --color-muted-light: #85705f;
-  --color-muted-dark: #94806f;
+  --color-text-light: #2b1216;
+  --color-text-dark: #f6e8d6;
+  --color-text-secondary-light: #5b3a3a;
+  --color-text-secondary-dark: #d8c1a6;
+  --color-muted-light: #9a7a6c;
+  --color-muted-dark: #a08772;
 
-  /* 3. MÀU NHẤN PASTEL (BLUE / GOLD / EMERALD) */
+  /* 3. MÀU NHẤN */
   --color-brand-light: #9b1c31;
-  --color-brand-dark: #e2b857;
-  --color-brand-hover-light: #7a1426;
-  --color-brand-hover-dark: #f0cd7c;
-  --color-brand-subtle-light: #f8e4e2;
-  --color-brand-subtle-dark: rgba(226, 184, 87, 0.14);
+  --color-brand-dark: #e0bd6a;
+  --color-brand-hover-light: #6e0f22;
+  --color-brand-hover-dark: #f0d58a;
+  --color-brand-subtle-light: #f6dfe0;
+  --color-brand-subtle-dark: rgba(224, 189, 106, 0.14);
 
-  --color-gold-light: #d97706;
-  --color-gold-dark: #f5c518;
-  --color-gold-subtle-light: #fef3c7;
-  --color-gold-subtle-dark: rgba(245, 197, 24, 0.15);
+  --color-gold-light: #b8862c;
+  --color-gold-dark: #f0d58a;
+  --color-gold-subtle-light: #f8ecd0;
+  --color-gold-subtle-dark: rgba(240, 213, 138, 0.14);
 
-  --color-emerald-light: #10b981;
-  --color-emerald-dark: #34d399;
-  --color-emerald-subtle-light: #ecfdf5;
-  --color-emerald-subtle-dark: rgba(52, 211, 153, 0.15);
+  --color-emerald-light: #2f7d5b;
+  --color-emerald-dark: #6fcf9e;
+  --color-emerald-subtle-light: #e6f3ec;
+  --color-emerald-subtle-dark: rgba(111, 207, 158, 0.14);
 
-  --color-rose-light: #f43f5e;
-  --color-rose-dark: #fb7185;
-  --color-rose-subtle-light: #fff1f2;
-  --color-rose-subtle-dark: rgba(251, 113, 133, 0.15);
+  --color-rose-light: #c2334d;
+  --color-rose-dark: #f0899b;
+  --color-rose-subtle-light: #fbe8eb;
+  --color-rose-subtle-dark: rgba(240, 137, 155, 0.15);
 
-  /* Defaults for Light Mode */
+  /* Mặc định: Bạch Nhật (sáng) */
   --color-bg: var(--color-bg-light);
   --color-surface: var(--color-surface-light);
   --color-bg-subtle: var(--color-bg-subtle-light);
@@ -56,36 +69,41 @@
   --color-brand: var(--color-brand-light);
   --color-brand-hover: var(--color-brand-hover-light);
   --color-brand-subtle: var(--color-brand-subtle-light);
-  --color-on-brand: #fffaf0;
-  --shade-1: rgba(120, 80, 40, 0.07);
-  --shade-2: rgba(120, 80, 40, 0.13);
+  --color-on-brand: #fdf3e2;
+  --shade-1: rgba(110, 15, 34, 0.06);
+  --shade-2: rgba(110, 15, 34, 0.12);
   --color-crimson: #9b1c31;
-  --color-gold-leaf: #e2b857;
+  --color-gold-leaf: #c8a04a;
 
-  /* 4. BO TRÒN HIỆN ĐẠI (ROUNDED) */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 24px;
+  /* Băng rôn & thanh tiêu đề (giữ đỏ rượu ở cả 2 chế độ) */
+  --ribbon-bg: linear-gradient(180deg, var(--ttm-crimson-2), var(--ttm-wine));
+  --ribbon-text: var(--ttm-gold-2);
+  --frame-line: rgba(200, 160, 74, 0.6);
+
+  /* 4. BO GÓC — vuông vức như poster */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
   --radius-full: 9999px;
   --radius: var(--radius-md);
   --radius-lg-default: var(--radius-lg);
 
-  /* 5. ĐỔ BÓNG MỀM TỰ NHIÊN */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
-  --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
-  --shadow-modal: 0 20px 40px -10px rgba(0, 0, 0, 0.2), 0 1px 4px rgba(0, 0, 0, 0.05);
+  /* 5. ĐỔ BÓNG ẤM */
+  --shadow-sm: 0 1px 2px rgba(110, 15, 34, 0.08);
+  --shadow-md: 0 4px 12px rgba(110, 15, 34, 0.12);
+  --shadow-lg: 0 10px 26px -6px rgba(110, 15, 34, 0.22);
+  --shadow-modal: 0 24px 48px -12px rgba(60, 8, 18, 0.45);
 
   /* TYPOGRAPHY */
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-heading: 'Lora', 'Cinzel', 'Be Vietnam Pro', sans-serif;
-  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-heading: 'Cormorant Garamond', 'Noto Serif', Georgia, serif;
+  --font-body: 'Noto Serif', Georgia, 'Times New Roman', serif;
 }
 
-/* Dark Mode Variable Overrides */
+/* Huyền Dạ (tối) — sơn mài đỏ đen, viền vàng */
 .dark-theme, .dark {
   --color-bg: var(--color-bg-dark);
   --color-surface: var(--color-surface-dark);
@@ -98,17 +116,17 @@
   --color-brand: var(--color-brand-dark);
   --color-brand-hover: var(--color-brand-hover-dark);
   --color-brand-subtle: var(--color-brand-subtle-dark);
-  --color-on-brand: #2a1208;
-  --shade-1: rgba(0, 0, 0, 0.2);
-  --shade-2: rgba(0, 0, 0, 0.3);
+  --color-on-brand: #2a0c12;
+  --shade-1: rgba(0, 0, 0, 0.22);
+  --shade-2: rgba(0, 0, 0, 0.34);
+  --frame-line: rgba(200, 160, 74, 0.45);
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.45);
-  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
-/* Base Light Theme */
 .light-theme, .light {
   --color-bg: var(--color-bg-light);
   --color-surface: var(--color-surface-light);
@@ -123,10 +141,93 @@
   --color-brand-subtle: var(--color-brand-subtle-light);
 }
 
-/* Modern Rounded Utility Classes */
+body {
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1, 'kern' 1;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================
+   THÀNH PHẦN TRANG TRÍ DÙNG CHUNG (giống poster)
+   ========================================================== */
+
+/* Khung viền vàng kép */
+.ttm-frame {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--frame-line);
+  box-shadow: var(--shadow-md);
+}
+.ttm-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--frame-line);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Băng rôn đỏ rượu có đuôi cắt */
+.ttm-ribbon {
+  display: inline-block;
+  position: relative;
+  padding: 0.4rem 2.4rem;
+  background: var(--ribbon-bg);
+  color: var(--ribbon-text);
+  border-top: 2px solid var(--ttm-gold);
+  border-bottom: 2px solid var(--ttm-gold);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%);
+}
+
+/* Thanh tiêu đề thẻ (như .th của team) */
+.ttm-bar {
+  background: var(--ribbon-bg);
+  color: var(--ribbon-text);
+  border-bottom: 2px solid var(--ttm-gold);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Đường kẻ vàng có chữ giữa */
+.ttm-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-brand);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.ttm-rule::before,
+.ttm-rule::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ttm-gold));
+}
+.ttm-rule::after {
+  background: linear-gradient(270deg, transparent, var(--ttm-gold));
+}
+
+/* ==========================================================
+   TIỆN ÍCH CŨ — giữ tên lớp, đổi phong cách
+   ========================================================== */
 .card, .modern-card {
-  border: 1px solid var(--color-border) !important;
-  border-radius: var(--radius-lg, 16px) !important;
+  border: 1px solid var(--frame-line) !important;
+  border-radius: var(--radius-lg) !important;
   box-shadow: var(--shadow-md) !important;
   background: var(--color-surface) !important;
   color: var(--color-text) !important;
@@ -134,21 +235,21 @@
 }
 
 .modern-button, .btn-primary {
-  background: var(--color-brand) !important;
-  color: var(--color-on-brand) !important;
-  border: 1px solid transparent !important;
-  border-radius: var(--radius-md, 12px) !important;
+  background: var(--ribbon-bg) !important;
+  color: var(--ttm-gold-2) !important;
+  border: 1px solid var(--ttm-gold) !important;
+  border-radius: var(--radius-sm) !important;
   box-shadow: var(--shadow-sm) !important;
-  font-family: var(--font-body) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.02em !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
   cursor: pointer !important;
   padding: 0.5rem 1rem !important;
   transition: all 0.2s ease !important;
 }
 
 .modern-button:hover, .btn-primary:hover {
-  background: var(--color-brand-hover) !important;
+  filter: brightness(1.12);
   transform: translateY(-1px) !important;
   box-shadow: var(--shadow-md) !important;
 }
@@ -157,32 +258,30 @@
   transform: translateY(0px) !important;
 }
 
-/* Secondary Button */
 .btn-secondary {
-  background: var(--color-bg-subtle) !important;
+  background: var(--color-surface) !important;
   color: var(--color-text) !important;
   border: 1px solid var(--color-border) !important;
-  border-radius: var(--radius-md, 12px) !important;
-  font-family: var(--font-body) !important;
-  font-weight: 600 !important;
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
   cursor: pointer !important;
   padding: 0.5rem 1rem !important;
   transition: all 0.2s ease !important;
 }
 
 .btn-secondary:hover {
-  background: var(--color-surface) !important;
-  border-color: var(--color-brand) !important;
+  border-color: var(--ttm-gold) !important;
   color: var(--color-brand) !important;
   transform: translateY(-1px) !important;
 }
 
-/* Modern Rounded Form Controls */
-input[type="text"], input[type="date"], input[type="search"], textarea, select {
+input[type="text"], input[type="date"], input[type="search"], input[type="number"], input[type="time"], input[type="datetime-local"], textarea, select {
   background: var(--color-surface);
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm, 8px);
+  border-radius: var(--radius-sm);
   padding: 0.45rem 0.75rem;
   font-family: var(--font-body);
   font-size: 0.85rem;
@@ -190,9 +289,9 @@ input[type="text"], input[type="date"], input[type="search"], textarea, select {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-input[type="text"]:focus, input[type="date"]:focus, input[type="search"]:focus, textarea:focus, select:focus {
-  border-color: var(--color-brand) !important;
-  box-shadow: 0 0 0 3px var(--color-brand-subtle) !important;
+input[type="text"]:focus, input[type="date"]:focus, input[type="search"]:focus, input[type="number"]:focus, input[type="time"]:focus, input[type="datetime-local"]:focus, textarea:focus, select:focus {
+  border-color: var(--ttm-gold) !important;
+  box-shadow: 0 0 0 3px rgba(200, 160, 74, 0.22) !important;
 }
 
 input[type="checkbox"] {
@@ -200,46 +299,44 @@ input[type="checkbox"] {
   height: 16px;
   accent-color: var(--color-brand);
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
-/* Modern Pastel Badges & Chips */
 .badge, .chip {
   font-family: var(--font-body) !important;
   font-size: 0.75rem !important;
   font-weight: 600 !important;
-  padding: 4px 10px !important;
+  padding: 3px 10px !important;
   background: var(--color-brand-subtle) !important;
   color: var(--color-brand) !important;
-  border: 1px solid transparent !important;
-  border-radius: var(--radius-full, 9999px) !important;
+  border: 1px solid var(--frame-line) !important;
+  border-radius: var(--radius-sm) !important;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
 }
 
-/* Modern Data Tables */
 .data-table {
   width: 100%;
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border: 1px solid var(--color-border) !important;
-  border-radius: var(--radius-md, 12px) !important;
+  border: 1px solid var(--frame-line) !important;
+  border-radius: var(--radius-sm) !important;
   box-shadow: var(--shadow-sm) !important;
   background: var(--color-surface) !important;
   overflow: hidden;
 }
 
 .data-table th {
-  background: var(--color-bg-subtle) !important;
-  border-bottom: 1px solid var(--color-border) !important;
+  background: var(--ribbon-bg) !important;
+  border-bottom: 2px solid var(--ttm-gold) !important;
   padding: 10px 14px !important;
-  font-family: var(--font-body) !important;
+  font-family: var(--font-heading) !important;
   font-weight: 700 !important;
-  color: var(--color-text-secondary) !important;
-  font-size: 0.8rem;
+  color: var(--ttm-gold-2) !important;
+  font-size: 0.9rem;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.14em;
 }
 
 .data-table td {
@@ -253,7 +350,7 @@ input[type="checkbox"] {
   border-bottom: none !important;
 }
 
-/* Smooth Rounded Scrollbars */
+/* Thanh cuộn mảnh màu vàng */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -264,10 +361,16 @@ input[type="checkbox"] {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(160, 120, 90, 0.45);
+  background: rgba(200, 160, 74, 0.5);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 150, 90, 0.75);
+  background: rgba(155, 28, 49, 0.7);
+}
+
+/* Chiều cao vùng đầu trang (navbar + lề khung) — dùng cho các trang toàn màn hình */
+:root { --nav-h: 108px; }
+@media (max-width: 767px) {
+  :root { --nav-h: 58px; }
 }

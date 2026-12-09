@@ -900,53 +900,53 @@ onUnmounted(() => {
 .tactical-container {
   position: relative;
   width: 100%;
-  height: calc(100vh - 58px);
+  height: calc(100vh - var(--nav-h, 58px));
   min-height: 550px;
   overflow: hidden;
   user-select: none;
-  font-family: var(--font-body, 'Be Vietnam Pro', sans-serif);
+  font-family: var(--font-body);
   font-size: 13.5px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Light Theme Tokens */
 .tactical-container.tactical-light {
-  --tm-bg: #f8fafc;
-  --tm-surface: #ffffff;
-  --tm-subtle: #efe4cf;
-  --tm-border: #e0d0b0;
-  --tm-text: #2a191c;
-  --tm-text-secondary: #693f45;
-  --tm-muted: #8b535c;
+  --tm-bg: #f8ece6;
+  --tm-surface: #fffaf5;
+  --tm-subtle: #f6e6dc;
+  --tm-border: #dcc08a;
+  --tm-text: #2b1216;
+  --tm-text-secondary: #5b3a3a;
+  --tm-muted: #9a7a6c;
   --tm-brand: #9b1c31;
-  --tm-brand-hover: #7a1426;
-  --tm-panel-bg: rgba(255, 250, 240, 0.95);
-  --tm-dock-bg: rgba(255, 250, 240, 0.92);
+  --tm-brand-hover: #6e0f22;
+  --tm-panel-bg: rgba(255, 250, 245, 0.95);
+  --tm-dock-bg: rgba(255, 250, 245, 0.92);
   --tm-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   --tm-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.08);
   --tm-active-btn: #9b1c31;
   --tm-active-text: #fffaf0;
-  --tm-stage-bg: #efe4cf;
+  --tm-stage-bg: #f2dccf;
   color: var(--tm-text);
   background: var(--tm-bg);
 }
 
 /* Dark Theme Tokens */
 .tactical-container.tactical-dark {
-  --tm-bg: #201315;
-  --tm-surface: #2a191c;
-  --tm-subtle: #3b2327;
-  --tm-border: #3b2327;
-  --tm-text: #f8fafc;
-  --tm-text-secondary: #94a3b8;
-  --tm-muted: #8b535c;
-  --tm-brand: #e2b857;
+  --tm-bg: #14090b;
+  --tm-surface: #22100f;
+  --tm-subtle: #1a0c0e;
+  --tm-border: #5c4122;
+  --tm-text: #f6e8d6;
+  --tm-text-secondary: #d8c1a6;
+  --tm-muted: #a08772;
+  --tm-brand: #e0bd6a;
   --tm-brand-hover: #f0cd7c;
   --tm-panel-bg: rgba(18, 10, 13, 0.95);
   --tm-dock-bg: rgba(18, 10, 13, 0.92);
   --tm-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   --tm-shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.5);
-  --tm-active-btn: #e2b857;
+  --tm-active-btn: #e0bd6a;
   --tm-active-text: #2a1208;
   --tm-stage-bg: #110a0b;
   color: var(--tm-text);

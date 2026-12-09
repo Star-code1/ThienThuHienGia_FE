@@ -626,8 +626,8 @@ const handleToggleNoShow = async (user, noShow) => {
     html: `Bạn có chắc muốn <b>${actionText}</b> đối với đệ tử <b>${user.displayName || user.username}</b>?`,
     icon: noShow ? 'warning' : 'question',
     showCancelButton: true,
-    confirmButtonColor: noShow ? '#ef4444' : '#3b82f6',
-    cancelButtonColor: '#475569',
+    confirmButtonColor: noShow ? '#c2334d' : '#9b1c31',
+    cancelButtonColor: '#9a7a6c',
     confirmButtonText: noShow ? 'Xác nhận phạt (-3đ)' : 'Hủy phạt',
     cancelButtonText: 'Đóng',
     background: '#12161f',
@@ -865,7 +865,7 @@ const getEvalText = (score, totalAbsent) => {
   position relative
   width 100%
   box-sizing border-box
-  min-height calc(100vh - 57px)
+  min-height calc(100vh - var(--nav-h, 57px))
   padding 1.5rem
   max-width 80rem
   margin 1rem auto

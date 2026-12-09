@@ -136,7 +136,7 @@ onMounted(async () => {
   position relative
   width 100%
   box-sizing border-box
-  min-height calc(100vh - 57px)
+  min-height calc(100vh - var(--nav-h, 57px))
   padding 1.5rem
   max-width 56rem
   margin 0 auto

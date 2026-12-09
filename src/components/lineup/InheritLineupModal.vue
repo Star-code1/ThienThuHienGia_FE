@@ -218,8 +218,8 @@ const handleApply = async () => {
     showCancelButton: true,
     confirmButtonText: 'Đồng ý kế thừa',
     cancelButtonText: 'Hủy',
-    confirmButtonColor: '#3b82f6',
-    cancelButtonColor: '#64748b',
+    confirmButtonColor: '#9b1c31',
+    cancelButtonColor: '#9a7a6c',
     background: '#12161f',
     color: '#ffffff',
   });
@@ -262,7 +262,7 @@ const handleApply = async () => {
   background var(--shade-2)
   backdrop-filter blur(6px)
   padding 1rem
-  font-family 'Be Vietnam Pro', sans-serif
+  font-family var(--font-body)
 
 .modal-card
   width 100%
