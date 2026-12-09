@@ -38,9 +38,7 @@ export function buildPosterModel({ title, eventName, dateText, meetTime, startTi
   return { title, eventName, dateText, meetTime, startTime, slogan, totalAssigned, divisions: outDivisions };
 }
 
-/** Lưới kỹ năng mặc định của mỗi thành viên trên poster: 4 cột x 2 hàng (8 ô), icon 25px; quá 8 thì thêm hàng. */
-export function skillLayout(count) {
-  const cols = 4;
-  const rows = Math.max(2, Math.ceil(count / cols));
-  return { cols, rows, size: 25, slots: cols * rows };
+/** Kích thước vùng kỹ năng trên poster: icon 25px, rộng 4 cột, căn phải; nhiều hơn 4 thì tự xuống hàng. Không vẽ ô trống. */
+export function skillLayout() {
+  return { cols: 4, size: 25 };
 }

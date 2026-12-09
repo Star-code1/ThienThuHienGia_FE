@@ -64,10 +64,8 @@
                   | {{ s.name }}
                   span.ext(v-if="s.isExternal") ⭐
                   span.nt(v-if="s.hasNote") 📝
-                .sk-grid(:style="{ '--cols': layoutOf(s).cols }")
-                  template(v-for="n in layoutOf(s).slots" :key="n")
-                    img(v-if="s.skills[n - 1]" :src="s.skills[n - 1].iconUrl" :alt="s.skills[n - 1].name" :title="s.skills[n - 1].name")
-                    span.sk-slot(v-else)
+                .sk-grid(v-if="s.skills.length" :style="{ '--cols': layoutOf(s).cols }")
+                  img(v-for="(k, kIdx) in s.skills" :key="kIdx" :src="k.iconUrl" :alt="k.name" :title="k.name")
             .s.empty(v-else)
               .s-main
                 span.ic.ic-empty
@@ -97,7 +95,7 @@ import '@fontsource/noto-serif/latin-600.css';
 
 const props = defineProps({ model: { type: Object, required: true } });
 
-const layoutOf = (slot) => skillLayout(slot.skills.length);
+const layoutOf = () => skillLayout();
 
 const leftTitle = computed(() => {
   const parts = [props.model.eventName, props.model.dateText].filter(Boolean);
@@ -149,9 +147,8 @@ const leftTitle = computed(() => {
 .ic-empty{border:2px dashed #d8bfb4;background:transparent}
 .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .ld{color:var(--gold);margin-right:3px}.ext{color:var(--gold);font-size:14px;margin-left:3px}.nt{font-size:14px;margin-left:4px;opacity:.85}
-.sk-grid{display:grid;grid-template-columns:repeat(var(--cols),25px);grid-auto-rows:25px;gap:3px;flex:none}
+.sk-grid{display:flex;flex-wrap:wrap;justify-content:flex-end;width:calc(var(--cols) * 25px + (var(--cols) - 1) * 3px);gap:3px;flex:none}
 .sk-grid img{width:25px;height:25px;border-radius:5px;object-fit:cover;border:1px solid var(--gold);background:#fff}
-.sk-slot{width:25px;height:25px;border-radius:5px;border:1px dashed rgba(200,160,74,.55);background:rgba(200,160,74,.06)}
 .s.empty{color:#c0a59a;font-style:italic;font-size:17px}
 .legend{display:flex;justify-content:center;gap:26px;font-size:15px;color:var(--mute);margin-top:6px;font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.05em}
 </style>

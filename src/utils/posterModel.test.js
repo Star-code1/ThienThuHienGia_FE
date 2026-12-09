@@ -60,13 +60,9 @@ describe('buildPosterModel', () => {
 });
 
 describe('skillLayout', () => {
-  it('mặc định lưới 4 cột x 2 hàng = 8 ô, icon 25px, kể cả khi chưa có kỹ năng', () => {
-    expect(skillLayout(0)).toEqual({ cols: 4, rows: 2, size: 25, slots: 8 });
-    expect(skillLayout(3)).toEqual({ cols: 4, rows: 2, size: 25, slots: 8 });
-    expect(skillLayout(8)).toEqual({ cols: 4, rows: 2, size: 25, slots: 8 });
-  });
-  it('quá 8 kỹ năng: thêm hàng (4 cột), vẫn hiện đủ', () => {
-    expect(skillLayout(9)).toEqual({ cols: 4, rows: 3, size: 25, slots: 12 });
-    expect(skillLayout(13)).toEqual({ cols: 4, rows: 4, size: 25, slots: 16 });
+  it('icon kỹ năng cỡ 25px, rộng 4 cột, quá 4 thì tự xuống hàng', () => {
+    expect(skillLayout(0)).toEqual({ cols: 4, size: 25 });
+    expect(skillLayout(8)).toEqual({ cols: 4, size: 25 });
+    expect(skillLayout(13)).toEqual({ cols: 4, size: 25 });
   });
 });
