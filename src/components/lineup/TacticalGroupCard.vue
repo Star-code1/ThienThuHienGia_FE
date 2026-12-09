@@ -26,6 +26,12 @@
         )
 
     .header-actions
+      button.btn-header-action.btn-team-delete(
+        v-if="isEditMode"
+        type="button"
+        @click.stop="handleDeleteTeam"
+        title="Xoá Team này khỏi Đoàn (thành viên về danh sách chờ)"
+      ) 🗑
       button.btn-header-action.btn-team-note(
         type="button"
         @click.stop="$emit('openTeamNote', { tIdx: teamIndex })"
@@ -153,6 +159,19 @@ const onDrop = (evt, targetSIdx) => {
   } catch (e) {
     console.error('Lỗi khi thả vào slot:', e);
   }
+};
+
+const handleDeleteTeam = async () => {
+  const result = await Swal.fire({
+    title: 'Xoá Team này?',
+    text: `Bạn có chắc muốn xoá "${props.team.teamName}"? Các thành viên sẽ được trả về danh sách chờ.`,
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Xoá Team',
+    cancelButtonText: 'Huỷ',
+    confirmButtonColor: '#ef4444',
+  });
+  if (result.isConfirmed) emit('deleteTeam');
 };
 
 const handleClearTeam = async () => {
@@ -293,6 +312,13 @@ const handleClearTeam = async () => {
   border 1px solid
   cursor pointer
   transition all 0.15s ease
+
+  &.btn-team-delete
+    background rgba(239, 68, 68, 0.1)
+    border-color rgba(239, 68, 68, 0.35)
+    color #dc2626
+    &:hover
+      background rgba(239, 68, 68, 0.25)
 
   &.btn-team-note
     display inline-flex

@@ -43,6 +43,14 @@
       )
         span ➕ Team
 
+      button.btn-bar-action.btn-delete-division(
+        v-if="isEditMode"
+        type="button"
+        @click.stop="handleDeleteDivision"
+        title="Xoá cả Đoàn này (thành viên về danh sách chờ)"
+      )
+        span 🗑 Xoá Đoàn
+
       button.btn-bar-action.btn-div-note(
         type="button"
         @click.stop="$emit('openDivisionNote', divisionIndex)"
@@ -253,6 +261,14 @@ const handleDeleteDivision = async () => {
       color var(--color-brand)
     &:hover
       background var(--color-brand)
+      color #ffffff
+
+  &.btn-delete-division
+    background rgba(239, 68, 68, 0.1)
+    border-color rgba(239, 68, 68, 0.35)
+    color #dc2626
+    &:hover
+      background #ef4444
       color #ffffff
 
   &.btn-div-note
