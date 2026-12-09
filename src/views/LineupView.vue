@@ -32,6 +32,22 @@
         span ➕
         span Thêm Đoàn
 
+      //- Dream Team: quản lý + chèn vào sơ đồ (chỉ người có quyền chỉnh sửa)
+      button.btn-action.btn-dreamteam(
+        v-if="authStore.canEdit"
+        @click="showDreamTeamManage = true"
+        title="Tạo / sửa các nhóm tinh anh (Dream Team)"
+      )
+        span ★
+        span Dream Team
+      button.btn-action.btn-dreamteam(
+        v-if="authStore.canEdit && store.viewMode === 'edit'"
+        @click="showDreamTeamInsert = true"
+        title="Chèn một Dream Team vào vị trí bất kỳ trong sơ đồ"
+      )
+        span ⤵
+        span Chèn Dream Team
+
       //- Nút Quản Lý Kỹ Năng / Phân Công Database
       button.btn-action.btn-manage-skills(
         @click="showSkillManageModal = true"
@@ -81,11 +97,10 @@
 
       //- Nút Xuất Ảnh PNG
       button.btn-action.btn-capture(
-        @click="captureScreenshot"
-        :disabled="isCapturing"
+        @click="showPoster = true"
       )
         span 📷
-        span {{ isCapturing ? 'Đang Xuất Họa Đồ...' : 'Xuất Họa Đồ' }}
+        span Xuất Họa Đồ
 
       //- Nút Lưu Đội Hình
       button.btn-action.btn-save(
@@ -179,10 +194,15 @@
   //- Modal confirm chụp ảnh
   SaveConfirmModal(
     :visible="showScreenshotPrompt"
-    :capturing="isCapturing"
-    @confirm="captureScreenshot"
+    @confirm="showScreenshotPrompt = false; showPoster = true"
     @cancel="showScreenshotPrompt = false"
   )
+
+  //- Họa đồ poster: xem trước + tải PNG
+  PosterPreviewModal(:visible="showPoster" @close="showPoster = false")
+
+  DreamTeamManageModal(:visible="showDreamTeamManage" @close="showDreamTeamManage = false")
+  DreamTeamInsertModal(:visible="showDreamTeamInsert" @close="showDreamTeamInsert = false")
 
   //- Modal kế thừa trận đồ từ chiến kỳ trước
   InheritLineupModal(
@@ -193,7 +213,6 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
-import { toPng } from 'html-to-image';
 import Swal from 'sweetalert2';
 import { useLineupStore } from '../stores/lineupStore';
 import { useSkillStore } from '../stores/skillStore';
@@ -207,18 +226,25 @@ import SkillManageModal from '../components/lineup/SkillManageModal.vue';
 import SkillAssignModal from '../components/lineup/SkillAssignModal.vue';
 import InheritLineupModal from '../components/lineup/InheritLineupModal.vue';
 import PresenceLayer from '../components/lineup/PresenceLayer.vue';
+import PosterPreviewModal from '../components/lineup/poster/PosterPreviewModal.vue';
+import DreamTeamManageModal from '../components/lineup/DreamTeamManageModal.vue';
+import DreamTeamInsertModal from '../components/lineup/DreamTeamInsertModal.vue';
+import { useAuthStore } from '../stores/authStore';
 import { CLASS_LIST } from '../theme/classColors';
 
 const store = useLineupStore();
 const skillStore = useSkillStore();
 const themeStore = useThemeStore();
+const authStore = useAuthStore();
+const showDreamTeamManage = ref(false);
+const showDreamTeamInsert = ref(false);
 
 const selectedMessageId = ref('');
 const lineupCaptureRef = ref(null);
 
 const isSaving = ref(false);
 const isNotifying = ref(false);
-const isCapturing = ref(false);
+const showPoster = ref(false);
 const showScreenshotPrompt = ref(false);
 const showAddMemberModal = ref(false);
 const showSkillManageModal = ref(false);
@@ -356,6 +382,7 @@ const openInheritModal = () => {
 onMounted(async () => {
   await store.fetchEventsList();
   await skillStore.fetchSkills();
+  store.fetchDreamTeams();
   if (store.divisions.length === 0) {
     store.initDefaultLineup();
   }
@@ -502,35 +529,6 @@ const handleSendNotification = async () => {
     await store.sendLineupNotification();
   } finally {
     isNotifying.value = false;
-  }
-};
-
-const captureScreenshot = async () => {
-  if (!lineupCaptureRef.value) {
-    showScreenshotPrompt.value = false;
-    return;
-  }
-
-  isCapturing.value = true;
-  try {
-    const bgColor = themeStore.theme === 'light' ? '#f8fafc' : '#060a12';
-    const dataUrl = await toPng(lineupCaptureRef.value, {
-      backgroundColor: bgColor,
-      pixelRatio: 2,
-      cacheBust: true,
-      filter: (node) => !(node.classList && node.classList.contains('presence-layer')),
-    });
-
-    const link = document.createElement('a');
-    const timestamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-    link.download = `tran-do-thien-thu-${timestamp}.png`;
-    link.href = dataUrl;
-    link.click();
-  } catch (err) {
-    console.error('Lỗi khi xuất ảnh họa đồ:', err);
-  } finally {
-    isCapturing.value = false;
-    showScreenshotPrompt.value = false;
   }
 };
 </script>
@@ -735,6 +733,18 @@ const captureScreenshot = async () => {
       color #e879f9
     &:hover
       background #d946ef
+      color #ffffff
+
+  &.btn-dreamteam
+    background #fffbeb
+    border-color #fcd34d
+    color #b45309
+    .lineup-dark &
+      background rgba(245, 158, 11, 0.15)
+      border-color rgba(245, 158, 11, 0.4)
+      color #fbbf24
+    &:hover
+      background #f59e0b
       color #ffffff
 
   &.btn-capture

@@ -76,6 +76,24 @@ export default {
     return apiClient.post(`/lineup/${eventId}/notify`);
   },
 
+  // ===== DREAM TEAM =====
+  getDreamTeams() {
+    return apiClient.get('/dream-teams');
+  },
+  createDreamTeam(data) {
+    return apiClient.post('/dream-teams', data);
+  },
+  updateDreamTeam(id, data) {
+    return apiClient.put(`/dream-teams/${id}`, data);
+  },
+  deleteDreamTeam(id) {
+    return apiClient.delete(`/dream-teams/${id}`);
+  },
+  // Thành viên mang role Bang Chúng -> { members: [...] }
+  getGuildMembers() {
+    return apiClient.get('/guild/members');
+  },
+
   // ===== QUẢN LÝ KỸ NĂNG / PHÂN CÔNG =====
   getSkills() {
     return apiClient.get('/skills');

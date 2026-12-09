@@ -5,6 +5,7 @@ import { getClassInfo } from '../theme/classColors';
 import { useAuthStore } from './authStore';
 import { createLineupSocket } from '../services/lineupSocket';
 import { applyOp, diffLineup, ensureIds, clone } from '../utils/lineupOps';
+import { planInsert, applyInsert, removeBlock } from '../utils/dreamTeamOps';
 
 // ---- Trạng thái đồng bộ real-time (không cần reactive) ----
 const SYNC_DEBOUNCE_MS = 120;
@@ -30,6 +31,12 @@ export const useLineupStore = defineStore('lineup', {
 
     // Danh sách đệ tử báo bận (status === 'absent')
     absentUsers: [],
+
+    // Đệ tử đã vote đi đánh (status === 'present') của chiến kỳ đang mở
+    presentUsers: [],
+
+    // Dream Team đã tạo sẵn (lưu ở BE)
+    dreamTeams: [],
     
     loading: false,
     events: [],
@@ -302,6 +309,48 @@ export const useLineupStore = defineStore('lineup', {
       ];
     },
 
+    // ======================= DREAM TEAM =======================
+    async fetchDreamTeams() {
+      try {
+        const res = await api.getDreamTeams();
+        this.dreamTeams = res.data || [];
+      } catch (error) {
+        console.error('Lỗi khi tải Dream Team:', error);
+      }
+    },
+
+    _dreamTeamById(id) {
+      return this.dreamTeams.find((d) => String(d._id) === String(id)) || null;
+    },
+
+    // Xem trước kết quả chèn (không sửa sơ đồ)
+    previewDreamTeamInsert({ dreamTeamId, dIdx, tIdx }) {
+      const dreamTeam = this._dreamTeamById(dreamTeamId);
+      if (!dreamTeam) return { ok: false, reason: 'bad-target', seats: [], conflicts: [], emptyCount: 0 };
+      return planInsert({ divisions: this.divisions, dIdx, tIdx, dreamTeam, presentUsers: this.presentUsers });
+    },
+
+    // Chèn Dream Team; người bị thay thế tự về Hàng Chờ nhờ _withPoolSync
+    insertDreamTeam({ dreamTeamId, dIdx, tIdx }) {
+      const dreamTeam = this._dreamTeamById(dreamTeamId);
+      const plan = this.previewDreamTeamInsert({ dreamTeamId, dIdx, tIdx });
+      if (!dreamTeam || !plan.ok) return plan;
+      this._withPoolSync(() => applyInsert(this.divisions, dIdx, plan, dreamTeam));
+      return plan;
+    },
+
+    removeDreamTeamBlock(dreamTeamId) {
+      this._withPoolSync(() => removeBlock(this.divisions, dreamTeamId));
+    },
+
+    // ======================= TRƯỞNG ĐOÀN =======================
+    setDivisionLeader(dIdx, { userId, name }) {
+      const div = this.divisions[dIdx];
+      if (!div) return;
+      div.leaderUserId = userId || '';
+      div.leaderName = name || '';
+    },
+
     // Thêm một Đoàn mới
     addDivision() {
       const newDivNumber = this.divisions.length + 1;
@@ -452,8 +501,9 @@ export const useLineupStore = defineStore('lineup', {
 
         const attendances = attRes.data || [];
 
-        // Store absent users
+        // Store absent / present users
         this.absentUsers = attendances.filter((item) => item.status === 'absent');
+        this.presentUsers = attendances.filter((item) => item.status === 'present');
 
         if (lineupRes.data && lineupRes.data.divisions && lineupRes.data.divisions.length > 0) {
           this.title = lineupRes.data.title || 'ĐỘI HÌNH BANG CHIẾN';
@@ -1073,6 +1123,7 @@ export const useLineupStore = defineStore('lineup', {
       this.divisions = clonedDivisions;
       this.attendancePool = presentUsers.filter((u) => !usedUserIds.has(u.userId));
       this.absentUsers = absentUsers;
+      this.presentUsers = presentUsers;
 
       Swal.fire({
         icon: 'success',

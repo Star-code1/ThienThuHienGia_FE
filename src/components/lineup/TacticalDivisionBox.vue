@@ -17,11 +17,22 @@
     .bar-center
       template(v-if="!isEditMode")
         h2.division-title {{ division.divisionName }}
+        span.division-leader(v-if="division.leaderName") ✦ {{ division.leaderName }}
       template(v-else)
         input.division-title-input(
           v-model="division.divisionName"
           placeholder="Tên Đoàn..."
         )
+        input.division-leader-input(
+          v-model="leaderText"
+          :list="`leader-opts-${division.id || divisionIndex}`"
+          maxlength="60"
+          placeholder="Trưởng đoàn..."
+          title="Chọn từ thành viên trong Đoàn hoặc nhập tên"
+          @change="commitLeader"
+        )
+        datalist(:id="`leader-opts-${division.id || divisionIndex}`")
+          option(v-for="m in members" :key="m.userId" :value="m.displayName")
 
     //- Right: Actions (+ Team, Ghi chú Toàn Đoàn)
     .bar-right
@@ -62,8 +73,11 @@
 </template>
 
 <script setup>
+import { ref, computed, watch } from 'vue';
 import TacticalGroupCard from './TacticalGroupCard.vue';
 import { useThemeStore } from '../../stores/themeStore';
+import { useLineupStore } from '../../stores/lineupStore';
+import { divisionMembers, resolveLeader } from '../../utils/divisionLeader';
 import Swal from 'sweetalert2';
 
 const props = defineProps({
@@ -87,6 +101,17 @@ const emit = defineEmits([
 ]);
 
 const themeStore = useThemeStore();
+const store = useLineupStore();
+
+// Trưởng đoàn: chọn từ thành viên trong Đoàn hoặc nhập tên
+const leaderText = ref(props.division.leaderName || '');
+watch(() => props.division.leaderName, (v) => { leaderText.value = v || ''; });
+const members = computed(() => divisionMembers(props.division));
+const commitLeader = () => {
+  const { userId, name } = resolveLeader(props.division, leaderText.value);
+  leaderText.value = name;
+  store.setDivisionLeader(props.divisionIndex, { userId, name });
+};
 
 const handleDeleteDivision = async () => {
   const result = await Swal.fire({
@@ -169,6 +194,22 @@ const handleDeleteDivision = async () => {
 
   .div-dark &
     color #f8fafc
+
+.division-leader
+  margin-left 0.6rem
+  font-size 0.8rem
+  font-weight 700
+  color var(--color-brand)
+
+.division-leader-input
+  margin-left 0.5rem
+  width 11rem
+  padding 0.3rem 0.6rem
+  border-radius 8px
+  border 1px solid var(--color-border)
+  background transparent
+  color inherit
+  font-size 0.78rem
 
 .division-title-input
   font-family var(--font-heading)

@@ -1,8 +1,18 @@
 <template lang="pug">
 .tactical-group-card(
   :data-focus-key="`team:${divisionId}:${team.id}`"
-  :class="themeStore.theme === 'light' ? 'card-light' : 'card-dark'"
+  :class="[themeStore.theme === 'light' ? 'card-light' : 'card-dark', { 'has-dream-team': !!dreamTag }]"
+  :style="dreamTag ? { '--dt-color': dreamTag.color || '#e0b854' } : null"
 )
+  //- Huy hiệu Dream Team (chỉ hiện trên web, không đưa vào ảnh poster)
+  .dream-team-badge(v-if="dreamTag")
+    span ★ {{ dreamTag.name }}
+    button.btn-remove-dt(
+      v-if="isEditMode && canEdit"
+      type="button"
+      title="Gỡ cả khối Dream Team này khỏi sơ đồ"
+      @click.stop="handleRemoveDreamTeam"
+    ) Gỡ
   //- Header của Team
   .team-card-header
     .header-left
@@ -64,6 +74,8 @@ import { ref, computed } from 'vue';
 import TacticalSlotRow from './TacticalSlotRow.vue';
 import { useLineupStore } from '../../stores/lineupStore';
 import { useThemeStore } from '../../stores/themeStore';
+import { useAuthStore } from '../../stores/authStore';
+import { teamDreamTag } from '../../utils/dreamTeamOps';
 import Swal from 'sweetalert2';
 
 const props = defineProps({
@@ -79,6 +91,22 @@ const store = useLineupStore();
 const themeStore = useThemeStore();
 const dragOverIndex = ref(null);
 const divisionId = computed(() => store.divisions[props.divisionIndex]?.id);
+const canEdit = computed(() => useAuthStore().canEdit);
+const dreamTag = computed(() => teamDreamTag(props.team));
+
+const handleRemoveDreamTeam = async () => {
+  if (!dreamTag.value) return;
+  const result = await Swal.fire({
+    title: `Gỡ Dream Team "${dreamTag.value.name}"?`,
+    text: 'Toàn bộ khối sẽ được xoá khỏi sơ đồ, người trong khối về danh sách chờ.',
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonText: 'Gỡ',
+    cancelButtonText: 'Huỷ',
+    confirmButtonColor: '#ef4444',
+  });
+  if (result.isConfirmed) store.removeDreamTeamBlock(dreamTag.value.id);
+};
 
 const onDragStart = (evt, slot, sIdx) => {
   if (!slot.userId) return;
@@ -164,6 +192,31 @@ const handleClearTeam = async () => {
     background #201315
     border-color #3b2327
     box-shadow var(--shadow-md)
+
+.tactical-group-card.has-dream-team
+  border-color var(--dt-color)
+  box-shadow 0 0 0 2px var(--dt-color), 0 0 14px var(--dt-color)
+
+.dream-team-badge
+  display flex
+  align-items center
+  justify-content space-between
+  gap 0.4rem
+  padding 0.15rem 0.6rem
+  font-size 0.7rem
+  font-weight 800
+  letter-spacing 0.05em
+  color #1a1004
+  background var(--dt-color)
+
+.btn-remove-dt
+  border 1px solid rgba(0, 0, 0, 0.35)
+  background rgba(255, 255, 255, 0.5)
+  border-radius 6px
+  font-size 0.65rem
+  font-weight 700
+  padding 0 0.4rem
+  cursor pointer
 
 .team-card-header
   display flex
