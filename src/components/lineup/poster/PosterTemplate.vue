@@ -63,8 +63,13 @@
                 | {{ s.name }}
                 span.ext(v-if="s.isExternal") ⭐
                 span.nt(v-if="s.hasNote") 📝
-              span.sk(v-if="s.skills.length")
-                img(v-for="(k, kIdx) in s.skills.slice(0, 3)" :key="kIdx" :src="k.iconUrl" :alt="k.name")
+              span.sk(
+                v-if="s.skills.length"
+                :class="{ 'sk-multi': layoutOf(s).rows === 2 }"
+                :style="{ '--sz': layoutOf(s).size + 'px' }"
+              )
+                img(v-for="(k, kIdx) in s.skills.slice(0, layoutOf(s).shown)" :key="kIdx" :src="k.iconUrl" :alt="k.name" :title="k.name")
+                b.sk-more(v-if="layoutOf(s).extra") +{{ layoutOf(s).extra }}
             .s.empty(v-else)
               span.ic.ic-empty
               span.nm Trống
@@ -81,6 +86,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { skillLayout } from '../../../utils/posterModel';
 import '@fontsource/cormorant-garamond/vietnamese-600.css';
 import '@fontsource/cormorant-garamond/vietnamese-700.css';
 import '@fontsource/cormorant-garamond/latin-600.css';
@@ -91,6 +97,8 @@ import '@fontsource/noto-serif/latin-400.css';
 import '@fontsource/noto-serif/latin-600.css';
 
 const props = defineProps({ model: { type: Object, required: true } });
+
+const layoutOf = (slot) => skillLayout(slot.skills.length);
 
 const leftTitle = computed(() => {
   const parts = [props.model.eventName, props.model.dateText].filter(Boolean);
@@ -141,8 +149,10 @@ const leftTitle = computed(() => {
 .ic-empty{border:2px dashed #d8bfb4;background:transparent}
 .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .ld{color:var(--gold);margin-right:3px}.ext{color:var(--gold);font-size:14px;margin-left:3px}.nt{font-size:14px;margin-left:4px;opacity:.85}
-.sk{display:flex;gap:3px;flex:none}
-.sk img{width:25px;height:25px;border-radius:5px;object-fit:cover;border:1px solid var(--gold);background:#fff}
+.sk{display:flex;gap:3px;flex:none;--sz:25px}
+.sk img{width:var(--sz);height:var(--sz);border-radius:calc(var(--sz) / 5);object-fit:cover;border:1px solid var(--gold);background:#fff}
+.sk-multi{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,var(--sz));gap:2px;align-content:center}
+.sk-more{display:grid;place-items:center;width:var(--sz);height:var(--sz);border-radius:calc(var(--sz) / 5);background:var(--wine);color:var(--gold2);font:700 10px 'Noto Serif',serif}
 .s.empty{color:#c0a59a;font-style:italic;font-size:17px}
 .legend{display:flex;justify-content:center;gap:26px;font-size:15px;color:var(--mute);margin-top:6px;font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.05em}
 </style>

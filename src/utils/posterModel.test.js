@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildPosterModel } from './posterModel';
+import { buildPosterModel, skillLayout } from './posterModel';
 
 const resolveClass = (name) => ({ name: name || '', hex: '#123456', icon: name ? `/i/${name}.png` : null });
 const slot = (i, extra = {}) => ({ slotIndex: i, userId: null, displayName: '', className: '', note: '', skills: [], ...extra });
@@ -56,5 +56,23 @@ describe('buildPosterModel', () => {
     const s = buildPosterModel({ ...base, divisions }).divisions[0].teams[0].slots;
     expect(s[0].name).toBe('?');
     expect(s[1].name).toBe('Zed');
+  });
+});
+
+describe('skillLayout', () => {
+  it('tối đa 3 kỹ năng: một hàng, icon lớn', () => {
+    expect(skillLayout(0)).toEqual({ rows: 1, size: 25, shown: 0, extra: 0 });
+    expect(skillLayout(3)).toEqual({ rows: 1, size: 25, shown: 3, extra: 0 });
+  });
+  it('4-8 kỹ năng: hai hàng, icon vừa, hiện đủ', () => {
+    expect(skillLayout(4)).toEqual({ rows: 2, size: 17, shown: 4, extra: 0 });
+    expect(skillLayout(8)).toEqual({ rows: 2, size: 17, shown: 8, extra: 0 });
+  });
+  it('9-12 kỹ năng: hai hàng, icon nhỏ, hiện đủ', () => {
+    expect(skillLayout(9)).toEqual({ rows: 2, size: 13, shown: 9, extra: 0 });
+    expect(skillLayout(12)).toEqual({ rows: 2, size: 13, shown: 12, extra: 0 });
+  });
+  it('trên 12: hiện 11 và chip +N', () => {
+    expect(skillLayout(15)).toEqual({ rows: 2, size: 13, shown: 11, extra: 4 });
   });
 });

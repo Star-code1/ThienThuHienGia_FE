@@ -37,3 +37,11 @@ export function buildPosterModel({ title, eventName, dateText, meetTime, startTi
 
   return { title, eventName, dateText, meetTime, startTime, slogan, totalAssigned, divisions: outDivisions };
 }
+
+/** Cách xếp icon kỹ năng trong một dòng slot của poster: nhiều thì xếp 2 hàng và thu nhỏ icon. */
+export function skillLayout(count) {
+  if (count <= 3) return { rows: 1, size: 25, shown: count, extra: 0 };
+  if (count <= 8) return { rows: 2, size: 17, shown: count, extra: 0 };
+  if (count <= 12) return { rows: 2, size: 13, shown: count, extra: 0 };
+  return { rows: 2, size: 13, shown: 11, extra: count - 11 };
+}
