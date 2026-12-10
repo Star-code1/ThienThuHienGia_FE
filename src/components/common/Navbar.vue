@@ -16,9 +16,9 @@ header.navbar-header(
         h1.brand-title THIÊN THƯ MÔN
         span.brand-subtitle QUẢN TRỊ TIÊN MÔN
 
-  //- Logo không nền ở giữa, như đầu poster
-  RouterLink.brand-center(to="/" title="Trang chủ")
-    img.brand-logo(src="/assets/img/logo-nobg-256.webp" alt="Thiên Thư Môn" width="96" height="96")
+  //- Logo không nền ở giữa, như đầu poster. Trang chủ đã có logo lớn nên không lặp lại ở đây.
+  RouterLink.brand-center(v-if="route.path !== '/'" to="/" title="Trang chủ")
+    img.brand-logo(src="/assets/img/logo-nobg-256.webp" alt="Thiên Thư Môn" width="68" height="68")
 
   //- Right Section: Server Time & Discord User Login
   .nav-right
@@ -249,17 +249,17 @@ onUnmounted(() => {
   text-transform uppercase
   color var(--color-text-secondary)
 
-/* Logo giữa — tràn xuống dưới thanh như poster */
+/* Logo giữa — nằm gọn trong thanh */
 .brand-center
+  grid-column 2
   display block
-  margin -6px 0 -34px
   line-height 0
   position relative
   z-index 2
 
 .brand-logo
-  width 96px
-  height 96px
+  width 68px
+  height 68px
   object-fit contain
   filter drop-shadow(0 6px 12px rgba(110, 15, 34, 0.35))
   transition transform 0.25s ease
@@ -268,6 +268,7 @@ onUnmounted(() => {
     transform scale(1.04) rotate(-2deg)
 
 .nav-right
+  grid-column 3
   display flex
   align-items center
   justify-content flex-end
@@ -556,11 +557,9 @@ onUnmounted(() => {
     display none
   .brand-link
     display none
-  .brand-center
-    margin -2px 0 -22px
   .brand-logo
-    width 64px
-    height 64px
+    width 48px
+    height 48px
   .theme-toggle-btn
     display none !important
   .arrow-down

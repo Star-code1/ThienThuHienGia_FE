@@ -1,38 +1,38 @@
 <template lang="pug">
 .home
-  //- ===== ĐẦU TRANG KIỂU POSTER =====
-  section.top
-    .side
-      .l1 CÔNG THÀNH CHIẾN
-      .l2 {{ authStore.guildMemberCount || '—' }} ĐỆ TỬ TẠI MÔN
-    .brand
-      img(
-        src="/assets/img/logo-nobg-512.webp"
-        alt="Thiên Thư Môn"
-        width="280" height="280"
-        fetchpriority="high"
-      )
-    .side.r
-      .l1 BÁT ĐẠI VÕ PHÁI
-      .l2 {{ CLASS_LIST.length }} PHÁI · 60 VỊ TRÍ TRẬN ĐỒ
+  //- ===== GIỚI THIỆU BANG =====
+  section.hero
+    img.hero-logo(
+      src="/assets/img/logo-nobg-512.webp"
+      alt="Thiên Thư Môn"
+      width="300" height="300"
+      fetchpriority="high"
+    )
+    .hero-text
+      span.eyebrow Bang hội Nghịch Thủy Hàn
+      h1.hero-title Thiên Thư Môn
+      p.hero-lede
+        | Nơi đệ tử bát phái tụ về một mái môn: cùng luyện công, kề vai trên chiến trường
+        | và vui vầy mỗi ngày. Vào môn là huynh đệ, ra trận là một khối.
+      .hero-stats
+        .stat
+          b {{ authStore.guildMemberCount || '—' }}
+          span Đệ tử
+        .stat
+          b {{ CLASS_LIST.length }}
+          span Võ phái
+      .actions
+        a.btn.btn-main(href="#ve-mon") 🏯 Tìm hiểu môn phái
+        RouterLink.btn.btn-ghost(to="/roster") 👥 Môn sinh
 
-  p.intro
-    | Trung tâm điều hành Công Thành Chiến — xếp đội hình, ấn định giờ xuất trận và theo dõi uy danh đệ tử.
-
-  .actions
-    RouterLink.btn.btn-main(to="/lineup") 📜 Xem đội hình
-    RouterLink.btn.btn-ghost(to="/schedule") ⚔️ Chiến kỳ
-
-  //- ===== CHỨC NĂNG =====
-  .ttm-rule.rule THIÊN THƯ QUYẾT BẢNG
-
-  .features
-    RouterLink.feature(v-for="f in features" :key="f.to" :to="f.to")
+  //- ===== VỀ THIÊN THƯ MÔN =====
+  .ttm-rule.rule(id="ve-mon") VỀ THIÊN THƯ MÔN
+  .pillars
+    article.pillar(v-for="p in pillars" :key="p.title")
       .th
-        span.th-icon {{ f.icon }}
-        | {{ f.title }}
-      p.feature-desc {{ f.desc }}
-      span.feature-go Tiến vào ➔
+        span.th-icon {{ p.icon }}
+        | {{ p.title }}
+      p.pillar-desc {{ p.desc }}
 
   //- ===== BÁT ĐẠI VÕ PHÁI =====
   .ribbon-wrap
@@ -43,13 +43,18 @@
       img.ic(v-if="c.icon" :src="c.icon" :alt="c.name" loading="lazy")
       span.ic.ic-text(v-else) {{ c.short }}
       span.sect-name {{ c.name }}
-      span.sect-tag {{ c.short }}
+
+  //- ===== LỐI VÀO CHO ĐỆ TỬ =====
+  .ttm-rule.rule THIÊN THƯ QUYẾT BẢNG
+  .features
+    RouterLink.feature(v-for="f in features" :key="f.to" :to="f.to")
+      span.feature-icon {{ f.icon }}
+      span.feature-body
+        span.feature-title {{ f.title }}
+        span.feature-desc {{ f.desc }}
+      span.feature-go ➔
 
   .ttm-rule.rule.foot THIÊN THƯ NHẤT QUYỂN · VẠN CỔ TRƯỜNG TỒN
-  .legend
-    span ♛ Trưởng team
-    span ⭐ Ngoại bang
-    span 📝 Có ghi chú
 </template>
 
 <script setup>
@@ -58,6 +63,13 @@ import { CLASS_LIST } from '../theme/classColors';
 import { useAuthStore } from '../stores/authStore';
 
 const authStore = useAuthStore();
+
+// Nội dung giới thiệu bang — sửa chữ tại đây
+const pillars = [
+  { icon: '🤝', title: 'Đồng Môn', desc: 'Một nhà trên Discord: chào đón tân đệ tử, hỗ trợ nhau luyện công, chuyện trò mỗi ngày cùng Hiền Giả.' },
+  { icon: '⚔️', title: 'Chinh Chiến', desc: 'Bang chiến và scrim hằng tuần, đội hình phân công rõ ràng, đánh xong cùng xem lại để tiến bộ.' },
+  { icon: '🎲', title: 'Tiêu Dao', desc: 'Ngoài chiến trường có bầu cua, xì dách, nối từ, tu vi, linh thú và cả chuyện kết đạo lữ.' },
+];
 
 const features = [
   { to: '/lineup', icon: '📜', title: 'Trận Phái', desc: 'Xếp đội hình, phân vị trí và kỹ năng cho từng đệ tử.' },
@@ -83,63 +95,77 @@ onMounted(() => {
   flex-direction column
   color var(--color-text)
 
-/* ---------- Đầu poster ---------- */
-.top
+/* ---------- Banner giới thiệu ---------- */
+.hero
   display grid
-  grid-template-columns 1fr auto 1fr
+  grid-template-columns auto minmax(0, 1fr)
   align-items center
-  gap 1.5rem
+  gap 3rem
 
-.side
-  min-width 0
-
-  .l1
-    display inline-block
-    max-width 100%
-    font-family var(--font-heading)
-    font-size clamp(1.4rem, 2.6vw, 2.2rem)
-    font-weight 700
-    letter-spacing 0.05em
-    color var(--color-brand)
-    white-space nowrap
-    overflow hidden
-    text-overflow ellipsis
-    border-bottom 2px solid var(--ttm-gold)
-    padding-bottom 4px
-
-  .l2
-    margin-top 6px
-    font-family var(--font-heading)
-    font-size clamp(0.95rem, 1.5vw, 1.35rem)
-    font-weight 700
-    letter-spacing 0.1em
-    color var(--color-text-secondary)
-
-  &.r
-    text-align right
-
-.brand img
-  width clamp(180px, 22vw, 280px)
+.hero-logo
+  width clamp(200px, 26vw, 340px)
   height auto
   aspect-ratio 1
   object-fit contain
   filter drop-shadow(0 10px 18px rgba(110, 15, 34, 0.35))
 
-.intro
-  margin 0.5rem auto 0
-  max-width 40rem
-  text-align center
+.eyebrow
+  font-family var(--font-heading)
+  font-weight 700
   font-size 1rem
-  font-style italic
-  line-height 1.7
+  letter-spacing 0.28em
+  text-transform uppercase
   color var(--color-text-secondary)
+
+.hero-title
+  display inline-block
+  margin 0.2rem 0 0.6rem
+  padding-bottom 4px
+  font-family var(--font-heading)
+  font-size clamp(2.2rem, 5vw, 3.8rem)
+  font-weight 700
+  line-height 1.1
+  letter-spacing 0.05em
+  text-transform uppercase
+  color var(--color-brand)
+  border-bottom 2px solid var(--ttm-gold)
+
+.hero-lede
+  max-width 38rem
+  margin 0
+  font-size 1.05rem
+  line-height 1.75
+  color var(--color-text-secondary)
+
+.hero-stats
+  display flex
+  flex-wrap wrap
+  gap 2.25rem
+  margin 1.1rem 0 0.2rem
+
+.stat
+  display flex
+  flex-direction column
+
+  b
+    font-family var(--font-heading)
+    font-size 2rem
+    line-height 1.1
+    font-variant-numeric lining-nums
+    color var(--color-brand)
+
+  span
+    font-family var(--font-heading)
+    font-weight 700
+    letter-spacing 0.14em
+    text-transform uppercase
+    color var(--color-muted)
 
 .actions
   display flex
   flex-wrap wrap
-  justify-content center
   gap 0.75rem
-  margin 1.25rem 0 0.5rem
+  margin-top 1.1rem
 
 .btn
   display inline-flex
@@ -183,29 +209,16 @@ onMounted(() => {
     font-size clamp(0.95rem, 1.8vw, 1.4rem)
     letter-spacing 0.24em
 
-/* ---------- Chức năng: thẻ như team poster ---------- */
-.features
+/* ---------- Ba trụ cột của môn ---------- */
+.pillars
   display grid
   grid-template-columns repeat(3, minmax(0, 1fr))
   gap 1.1rem
 
-.feature
-  display flex
-  flex-direction column
+.pillar
   background var(--color-surface)
   border 1px solid var(--frame-line)
   box-shadow var(--shadow-md)
-  text-decoration none
-  color inherit
-  transition transform 0.15s ease, box-shadow 0.15s ease
-
-  &:hover
-    transform translateY(-3px)
-    box-shadow var(--shadow-lg)
-
-    .feature-go
-      color var(--color-brand)
-      letter-spacing 0.12em
 
 .th
   display flex
@@ -227,27 +240,64 @@ onMounted(() => {
   font-size 1rem
   letter-spacing 0
 
-.feature-desc
-  flex 1
+.pillar-desc
   margin 0
-  padding 0.8rem 1rem 0.4rem
-  font-size 0.9rem
-  line-height 1.55
+  padding 1rem 1.2rem 1.2rem
+  font-size 0.95rem
+  line-height 1.7
   text-align center
   color var(--color-text-secondary)
 
-.feature-go
-  padding 0.2rem 1rem 0.7rem
-  text-align center
+/* ---------- Lối vào cho đệ tử: hàng gọn ---------- */
+.features
+  display grid
+  grid-template-columns repeat(3, minmax(0, 1fr))
+  gap 0.9rem
+
+.feature
+  display flex
+  align-items center
+  gap 0.8rem
+  padding 0.8rem 1rem
+  background var(--color-surface)
+  border 1px solid var(--frame-line)
+  border-left 4px solid var(--ttm-gold)
+  box-shadow var(--shadow-sm)
+  text-decoration none
+  color inherit
+  transition transform 0.15s ease, box-shadow 0.15s ease
+
+  &:hover
+    transform translateY(-2px)
+    box-shadow var(--shadow-lg)
+
+    .feature-go
+      color var(--color-brand)
+
+.feature-icon
+  font-size 1.5rem
+
+.feature-body
+  flex 1
+  min-width 0
+  display flex
+  flex-direction column
+
+.feature-title
   font-family var(--font-heading)
   font-weight 700
-  font-size 0.95rem
-  letter-spacing 0.06em
+  font-size 1.15rem
+  letter-spacing 0.12em
+  text-transform uppercase
+  color var(--color-brand)
+
+.feature-desc
+  font-size 0.82rem
+  line-height 1.5
+  color var(--color-text-secondary)
+
+.feature-go
   color var(--color-muted)
-  border-top 1px solid rgba(200, 160, 74, 0.35)
-  margin 0 1rem
-  padding-top 0.45rem
-  transition color 0.15s ease, letter-spacing 0.15s ease
 
 /* ---------- Băng rôn ---------- */
 .ribbon-wrap
@@ -295,29 +345,13 @@ onMounted(() => {
   font-weight 700
   text-align center
 
-.sect-tag
-  font-family var(--font-heading)
-  font-size 0.95rem
-  font-weight 700
-  letter-spacing 0.12em
-  color var(--c)
-
-.legend
-  display flex
-  justify-content center
-  flex-wrap wrap
-  gap 0.5rem 1.6rem
-  margin-top 0.5rem
-  font-family var(--font-heading)
-  font-weight 700
-  font-size 1rem
-  letter-spacing 0.05em
-  color var(--color-muted)
-
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px)
   .features
     grid-template-columns repeat(2, minmax(0, 1fr))
+
+  .pillars
+    grid-template-columns 1fr
 
   .sects
     grid-template-columns repeat(4, minmax(0, 1fr))
@@ -327,22 +361,15 @@ onMounted(() => {
   .home
     padding 2rem 1rem 2.5rem
 
-  .top
+  .hero
     grid-template-columns 1fr
     justify-items center
     text-align center
-    gap 0.75rem
+    gap 1rem
 
-  .brand
-    order -1
-
-  .side,
-  .side.r
-    width 100%
-    text-align center
-
-    .l1
-      white-space normal
+  .hero-stats,
+  .actions
+    justify-content center
 
   .features
     grid-template-columns 1fr
