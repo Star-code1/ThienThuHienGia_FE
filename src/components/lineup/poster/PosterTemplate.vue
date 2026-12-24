@@ -28,9 +28,9 @@
   span.petal.p4
 
   .content
-    .top(:class="{ long: longTitle }")
+    .top
       .side
-        .l1 {{ leftTitle }}
+        .l1(:class="titleSize") {{ leftTitle }}
         .l2 {{ model.totalAssigned }} ĐỆ TỬ XUẤT TRẬN
       .brand
         img(src="/assets/img/logo-no-bg.png" alt="Thiên Thư Môn")
@@ -101,8 +101,11 @@ const leftTitle = computed(() => {
   const parts = [props.model.eventName, props.model.dateText].filter(Boolean);
   return (parts.join(' · ') || props.model.title || 'CÔNG THÀNH').toUpperCase();
 });
-// Tên dài: cột trái giãn rộng (đẩy cả logo và khối giờ sang phải), quá nữa thì xuống dòng
-const longTitle = computed(() => leftTitle.value.length > 26);
+// Logo luôn ở giữa: tên dài thì thu nhỏ chữ, xuống dòng (tối đa 3 dòng, quá nữa cắt bằng …)
+const titleSize = computed(() => {
+  const n = leftTitle.value.length;
+  return n > 52 ? 'xs' : n > 26 ? 'sm' : '';
+});
 </script>
 
 <style scoped>
@@ -119,13 +122,14 @@ const longTitle = computed(() => leftTitle.value.length > 26);
 .petal{position:absolute;width:26px;height:20px;background:radial-gradient(circle at 30% 30%,#fff,#f6c9cf 60%,#e58fa0);border-radius:80% 0 80% 0;opacity:.8;pointer-events:none}
 .p1{left:230px;top:70px;transform:rotate(20deg)}.p2{right:260px;top:90px;transform:rotate(60deg)}.p3{left:120px;bottom:210px;transform:rotate(40deg);width:20px;height:15px}.p4{right:130px;bottom:260px;transform:rotate(-50deg)}
 .content{position:relative}
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
 .side .l1{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;letter-spacing:.04em;color:var(--wine);white-space:nowrap;border-bottom:2px solid var(--gold);padding-bottom:6px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .side .l2{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;letter-spacing:.1em;margin-top:8px;color:#5b3a3a}
 .side.r{text-align:right}
-.top.long{grid-template-columns:fit-content(1040px) auto 1fr;column-gap:24px}
-.top.long .side .l1{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;font-size:34px;display:block;width:fit-content;max-width:100%}
-.top.long .side.r .l1{margin-left:auto}
+.side .l1.sm,.side .l1.xs{white-space:normal;line-height:1.12;font-size:32px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;width:fit-content}
+.side .l1.xs{font-size:27px}
+.side.r .l1{margin-left:auto}
+.top .side:first-child{padding-right:20px}.top .side.r{padding-left:20px}
 .brand img{width:240px;height:240px;object-fit:contain;margin-top:-24px;filter:drop-shadow(0 8px 16px rgba(110,15,34,.35))}
 .rule{display:flex;align-items:center;gap:16px;margin:8px 0 14px;color:var(--wine)}
 .rule i{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
