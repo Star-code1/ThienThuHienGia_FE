@@ -28,7 +28,7 @@
   span.petal.p4
 
   .content
-    .top
+    .top(:class="{ long: longTitle }")
       .side
         .l1 {{ leftTitle }}
         .l2 {{ model.totalAssigned }} ĐỆ TỬ XUẤT TRẬN
@@ -101,6 +101,8 @@ const leftTitle = computed(() => {
   const parts = [props.model.eventName, props.model.dateText].filter(Boolean);
   return (parts.join(' · ') || props.model.title || 'CÔNG THÀNH').toUpperCase();
 });
+// Tên dài: cột trái giãn rộng (đẩy cả logo và khối giờ sang phải), quá nữa thì xuống dòng
+const longTitle = computed(() => leftTitle.value.length > 26);
 </script>
 
 <style scoped>
@@ -121,6 +123,9 @@ const leftTitle = computed(() => {
 .side .l1{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;letter-spacing:.04em;color:var(--wine);white-space:nowrap;border-bottom:2px solid var(--gold);padding-bottom:6px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .side .l2{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;letter-spacing:.1em;margin-top:8px;color:#5b3a3a}
 .side.r{text-align:right}
+.top.long{grid-template-columns:fit-content(1040px) auto 1fr;column-gap:24px}
+.top.long .side .l1{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;font-size:34px;display:block;width:fit-content;max-width:100%}
+.top.long .side.r .l1{margin-left:auto}
 .brand img{width:240px;height:240px;object-fit:contain;margin-top:-24px;filter:drop-shadow(0 8px 16px rgba(110,15,34,.35))}
 .rule{display:flex;align-items:center;gap:16px;margin:8px 0 14px;color:var(--wine)}
 .rule i{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
