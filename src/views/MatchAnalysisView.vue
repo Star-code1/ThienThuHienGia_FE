@@ -20,7 +20,7 @@
 
       span.permission-tag(v-else)
         span 🔒
-        span Đương Gia & Đường Chủ có quyền đăng
+        span Đương Gia, Đường Chủ & Trí Giả Cơ có quyền đăng
 
   //- Overview Statistics Bar
   .overview-stats-grid

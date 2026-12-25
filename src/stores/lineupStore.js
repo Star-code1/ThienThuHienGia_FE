@@ -205,6 +205,8 @@ export const useLineupStore = defineStore('lineup', {
           });
         });
         socket.on('lineup:state', (state) => this._adoptServerState(state));
+        // Vừa bị thu quyền sửa: tải lại quyền để giao diện chuyển sang chỉ xem
+        socket.on('lineup:forbidden', () => useAuthStore().fetchUser());
 
         socket.on('presence:join', (p) => {
           if (!this.peers.some((x) => x.id === p.id)) this.peers.push({ ...p, cursor: null });

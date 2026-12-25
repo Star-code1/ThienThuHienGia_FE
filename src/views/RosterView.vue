@@ -62,6 +62,7 @@
             td.td-cell
               span.role-badge.role-duong-gia(v-if="getMemberPrimaryRole(m) === 'Đương Gia'") ⭐ Đương Gia
               span.role-badge.role-duong-chu(v-else-if="getMemberPrimaryRole(m) === 'Đường Chủ'") 👑 Đường Chủ
+              span.role-badge.role-duong-chu(v-else-if="getMemberPrimaryRole(m) === 'Trí Giả Cơ'") 📖 Trí Giả Cơ
               span.role-badge.role-bang-chung(v-else) 📜 Bang Chúng
 
             td.td-cell
@@ -128,6 +129,7 @@ const getMemberPrimaryRole = (m) => {
   if (m.roleName) {
     if (m.roleName.includes('Đương Gia')) return 'Đương Gia';
     if (m.roleName.includes('Đường Chủ')) return 'Đường Chủ';
+    if (m.roleName.includes('Trí Giả Cơ')) return 'Trí Giả Cơ';
   }
   return 'Bang Chúng';
 };

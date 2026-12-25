@@ -122,12 +122,13 @@ const userPrimaryRole = computed(() => {
 const userRoleBadgeText = computed(() => {
   if (userPrimaryRole.value === 'Đương Gia') return '⭐ Đương Gia';
   if (userPrimaryRole.value === 'Đường Chủ') return '👑 Đường Chủ';
+  if (userPrimaryRole.value === 'Trí Giả Cơ') return '📖 Trí Giả Cơ';
   return 'Bang Chúng';
 });
 
 const userRoleClass = computed(() => {
   if (userPrimaryRole.value === 'Đương Gia') return 'role-duong-gia';
-  if (userPrimaryRole.value === 'Đường Chủ') return 'role-duong-chu';
+  if (['Đường Chủ', 'Trí Giả Cơ'].includes(userPrimaryRole.value)) return 'role-duong-chu';
   return 'role-bang-chung';
 });
 

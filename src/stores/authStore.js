@@ -106,6 +106,12 @@ export const useAuthStore = defineStore('auth', {
         return;
       }
       try {
+        // Chưa đăng nhập (trang chủ): chỉ lấy số đệ tử, danh sách đầy đủ cần đăng nhập
+        if (!this.isAuthenticated) {
+          const { data } = await apiClient.get('/guild/stats');
+          if (data?.totalBangChungMembers) this.guildMemberCount = data.totalBangChungMembers;
+          return;
+        }
         const res = await apiClient.get('/guild/members');
         if (res.data && res.data.success) {
           this.guildMemberCount = res.data.totalBangChungMembers || res.data.members?.length || 120;

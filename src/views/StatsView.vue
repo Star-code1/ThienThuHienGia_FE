@@ -613,7 +613,7 @@ const handleToggleNoShow = async (user, noShow) => {
     Swal.fire({
       icon: 'warning',
       title: 'Không có quyền',
-      text: 'Chỉ có Đương Gia hoặc Đường Chủ mới có quyền xử phạt bỏ trận!',
+      text: 'Chỉ có Đương Gia, Đường Chủ hoặc Trí Giả Cơ mới có quyền xử phạt bỏ trận!',
       background: '#12161f',
       color: '#ffffff',
     });

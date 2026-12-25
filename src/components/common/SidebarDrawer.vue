@@ -91,7 +91,7 @@ Teleport(to="body")
           .user-sub-row
             span.sub-label Chức Vị Thẩm Quyền:
             span.role-value(
-              :class="{ 'role-duong-gia': userRole === 'Đương Gia', 'role-duong-chu': userRole === 'Đường Chủ' }"
+              :class="{ 'role-duong-gia': userRole === 'Đương Gia', 'role-duong-chu': ['Đường Chủ', 'Trí Giả Cơ'].includes(userRole) }"
             ) {{ userRole }}
 
         button.discord-login-btn(
