@@ -5,6 +5,7 @@ import { getClassInfo } from '../theme/classColors';
 import { useAuthStore } from './authStore';
 import { createLineupSocket } from '../services/lineupSocket';
 import { applyOp, diffLineup, ensureIds, clone } from '../utils/lineupOps';
+import { toggleGroup } from '../utils/skillGroups';
 import { planInsert, applyInsert, removeBlock } from '../utils/dreamTeamOps';
 
 // ---- Trạng thái đồng bộ real-time (không cần reactive) ----
@@ -669,6 +670,12 @@ export const useLineupStore = defineStore('lineup', {
           iconUrl: skill.iconUrl,
         });
       }
+    },
+
+    // Gán cả nhóm kỹ năng cho slot (đã đủ nhóm thì bỏ cả nhóm)
+    toggleSkillGroupOnSlot({ dIdx, tIdx, sIdx, skills }) {
+      const slot = this.divisions[dIdx]?.teams[tIdx]?.slots[sIdx];
+      if (slot) slot.skills = toggleGroup(slot.skills || [], skills);
     },
 
     removeSkillFromSlot({ dIdx, tIdx, sIdx, skillId }) {

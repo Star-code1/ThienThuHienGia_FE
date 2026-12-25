@@ -191,6 +191,7 @@
     :targetInfo="targetSkillSlotInfo"
     @close="showSkillAssignModal = false"
     @toggleSkill="handleToggleSkill"
+    @toggleGroup="handleToggleSkillGroup"
     @openSkillManager="handleOpenSkillManagerFromAssign"
   )
 
@@ -400,7 +401,7 @@ const openInheritModal = () => {
 
 onMounted(async () => {
   await store.fetchEventsList();
-  await skillStore.fetchSkills();
+  await Promise.all([skillStore.fetchSkills(), skillStore.fetchGroups()]);
   store.fetchDreamTeams();
   if (store.divisions.length === 0) {
     store.initDefaultLineup();
@@ -461,6 +462,13 @@ const handleToggleSkill = (skill) => {
   if (updatedSlot) {
     targetSkillSlotInfo.value.skills = updatedSlot.skills;
   }
+};
+
+const handleToggleSkillGroup = (skills) => {
+  if (!targetSkillSlotInfo.value) return;
+  const { dIdx, tIdx, sIdx } = targetSkillSlotInfo.value;
+  store.toggleSkillGroupOnSlot({ dIdx, tIdx, sIdx, skills });
+  targetSkillSlotInfo.value.skills = store.divisions[dIdx]?.teams[tIdx]?.slots[sIdx]?.skills || [];
 };
 
 const handleOpenSkillManagerFromAssign = () => {

@@ -127,6 +127,20 @@ export default {
     return apiClient.delete(`/skills/${id}`);
   },
 
+  // ===== NHÓM KỸ NĂNG =====
+  getSkillGroups() {
+    return apiClient.get('/skill-groups');
+  },
+  createSkillGroup(data) {
+    return apiClient.post('/skill-groups', data);
+  },
+  updateSkillGroup(id, data) {
+    return apiClient.put(`/skill-groups/${id}`, data);
+  },
+  deleteSkillGroup(id) {
+    return apiClient.delete(`/skill-groups/${id}`);
+  },
+
   // ===== DỮ LIỆU TRẬN ĐẤU & RÚT KINH NGHIỆM =====
   getMatchAnalysis() {
     return apiClient.get('/match-analysis');

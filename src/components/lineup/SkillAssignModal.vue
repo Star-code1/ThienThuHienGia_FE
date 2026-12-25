@@ -26,11 +26,46 @@ Teleport(to="body")
               span.chip-name {{ s.name }}
               span.chip-remove ✕
 
+        //- Lưu bộ đang gán thành nhóm để dùng lại
+        form.save-group(v-if="canSaveGroup" @submit.prevent="saveAsGroup")
+          button.category-chip(v-if="!naming" type="button" @click="startNaming") 💾 Lưu bộ này thành nhóm
+          template(v-else)
+            input.group-input(v-model="groupName" maxlength="40" placeholder="Tên nhóm..." aria-label="Tên nhóm" @keydown.esc="naming = false")
+            button.category-chip.active(type="submit" :disabled="savingGroup || !groupName.trim()") {{ savingGroup ? 'Đang lưu...' : 'Lưu' }}
+            button.category-chip(type="button" @click="naming = false") Hủy
+          span.group-error(v-if="groupError") {{ groupError }}
+
+        .skill-groups-section(v-if="groups.length")
+          span.section-label Nhóm kỹ năng (bấm để gán, bấm lại để bỏ):
+          .group-list
+            button.group-card(
+              v-for="g in groups"
+              :key="g._id"
+              type="button"
+              :class="'is-' + g.state"
+              :aria-pressed="g.state === 'all'"
+              :title="g.skills.map((s) => s.name).join(', ')"
+              @click="$emit('toggleGroup', g.skills)"
+            )
+              span.group-card-name {{ g.state === 'all' ? '✓ ' : '' }}{{ g.name }}
+              span.group-card-icons
+                img(v-for="s in g.skills" :key="s._id" :src="s.iconUrl" :alt="s.name")
+
         .available-skills-section
           span.section-label Chọn kỹ năng từ Database:
+          //- Lọc theo phân loại đang có trong Database
+          .category-filter(v-if="categories.length > 1" role="group" aria-label="Lọc theo phân loại")
+            button.category-chip(
+              v-for="c in [{ name: '', count: skillStore.allSkills.length }, ...categories]"
+              :key="c.name"
+              type="button"
+              :class="{ active: activeCategory === c.name }"
+              :aria-pressed="activeCategory === c.name"
+              @click="pickedCategory = c.name"
+            ) {{ c.name || 'Tất cả' }} ({{ c.count }})
           .skills-grid(v-if="skillStore.allSkills.length > 0")
             .skill-pick-card(
-              v-for="skill in skillStore.allSkills"
+              v-for="skill in filteredSkills"
               :key="skill._id || skill.id"
               :class="{ 'is-selected': isSelected(skill) }"
               @click="handleToggle(skill)"
@@ -48,12 +83,14 @@ Teleport(to="body")
             button.btn-add-prompt(@click="$emit('openSkillManager')") ➕ Thêm kỹ năng mới ngay
 
       .modal-footer
-        button.btn-manage-skills(@click="$emit('openSkillManager')") ⚙️ Quản lý danh mục kỹ năng
+        button.btn-manage-skills(@click="$emit('openSkillManager')") ⚙️ Quản lý kỹ năng & nhóm
         button.btn-done(@click="$emit('close')") Hoàn tất
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { ref, computed, watch } from 'vue';
+import { useAuthStore } from '../../stores/authStore';
+import { resolveGroup, groupState } from '../../utils/skillGroups';
 import { useSkillStore } from '../../stores/skillStore';
 import { useThemeStore } from '../../stores/themeStore';
 
@@ -62,7 +99,7 @@ const props = defineProps({
   targetInfo: { type: Object, default: null }, // { dIdx, tIdx, sIdx, title, memberName, skills: [] }
 });
 
-const emit = defineEmits(['close', 'toggleSkill', 'openSkillManager']);
+const emit = defineEmits(['close', 'toggleSkill', 'toggleGroup', 'openSkillManager']);
 
 const skillStore = useSkillStore();
 const themeStore = useThemeStore();
@@ -70,6 +107,54 @@ const themeStore = useThemeStore();
 const assignedSkills = computed(() => {
   return props.targetInfo?.skills || [];
 });
+
+// ---- Nhóm kỹ năng ----
+const authStore = useAuthStore();
+const groups = computed(() => skillStore.groups
+  .map((g) => ({ ...g, skills: resolveGroup(g, skillStore.allSkills) }))
+  .filter((g) => g.skills.length)
+  .map((g) => ({ ...g, state: groupState(assignedSkills.value, g.skills) })));
+
+// ID trong database của các kỹ năng đang gán (kỹ năng cũ có thể chỉ khớp theo tên)
+const assignedIds = computed(() => skillStore.allSkills.filter((s) => s._id && isSelected(s)).map((s) => s._id));
+const canSaveGroup = computed(() => authStore.canEdit && assignedIds.value.length > 1
+  && !groups.value.some((g) => g.state === 'all' && g.skills.length === assignedIds.value.length));
+
+const naming = ref(false);
+const groupName = ref('');
+const groupError = ref('');
+const savingGroup = ref(false);
+const startNaming = () => {
+  groupName.value = '';
+  groupError.value = '';
+  naming.value = true;
+};
+watch(() => props.visible, () => { naming.value = false; groupError.value = ''; });
+const saveAsGroup = async () => {
+  if (!naming.value || !groupName.value.trim()) return;
+  savingGroup.value = true;
+  groupError.value = '';
+  try {
+    await skillStore.saveGroup({ name: groupName.value, skillIds: assignedIds.value });
+    naming.value = false;
+  } catch (e) {
+    groupError.value = e.response?.data?.message || e.message;
+  } finally {
+    savingGroup.value = false;
+  }
+};
+
+// Giữ loại đang lọc khi chuyển sang người khác để gán liên tiếp cho nhanh
+const pickedCategory = ref('');
+const categoryOf = (skill) => skill.category || 'Chung';
+const categories = computed(() => {
+  const counts = new Map();
+  skillStore.allSkills.forEach((s) => counts.set(categoryOf(s), (counts.get(categoryOf(s)) || 0) + 1));
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'vi'));
+});
+// Loại đang chọn không còn kỹ năng nào thì quay về "Tất cả"
+const activeCategory = computed(() => (categories.value.some((c) => c.name === pickedCategory.value) ? pickedCategory.value : ''));
+const filteredSkills = computed(() => skillStore.allSkills.filter((s) => !activeCategory.value || categoryOf(s) === activeCategory.value));
 
 const isSelected = (skill) => {
   const sId = skill._id || skill.id;
@@ -223,6 +308,87 @@ const handleToggle = (skill) => {
   font-size 0.75rem
   color var(--color-muted)
   margin-left 0.2rem
+
+.save-group
+  display flex
+  flex-wrap wrap
+  align-items center
+  gap 0.4rem
+
+.group-input
+  flex 1
+  min-width 8rem
+  padding 0.4rem 0.7rem
+  border-radius var(--radius-sm, 8px)
+  border 1px solid var(--color-border)
+  background var(--color-surface)
+  color var(--color-text)
+  font-size 0.8rem
+
+.group-error
+  font-size 0.76rem
+  color #ef4444
+
+.group-list
+  display flex
+  flex-wrap wrap
+  gap 0.5rem
+
+.group-card
+  display flex
+  flex-direction column
+  gap 0.3rem
+  padding 0.5rem 0.75rem
+  border-radius var(--radius-md, 12px)
+  border 1px solid var(--color-border)
+  background transparent
+  color inherit
+  text-align left
+  cursor pointer
+  &:hover, &.is-some
+    border-color var(--color-brand)
+  &.is-all
+    background var(--color-brand)
+    border-color var(--color-brand)
+    color #ffffff
+
+.group-card-name
+  font-size 0.8rem
+  font-weight 700
+
+.group-card-icons
+  display flex
+  flex-wrap wrap
+  gap 0.2rem
+  img
+    width 22px
+    height 22px
+    border-radius 4px
+    object-fit cover
+
+.category-filter
+  display flex
+  flex-wrap wrap
+  gap 0.4rem
+  margin-bottom 0.6rem
+
+.category-chip
+  padding 0.35rem 0.8rem
+  border-radius var(--radius-full, 9999px)
+  border 1px solid var(--color-border)
+  background transparent
+  color inherit
+  font-size 0.75rem
+  font-weight 600
+  cursor pointer
+
+  &:hover
+    border-color var(--color-brand)
+
+  &.active
+    background var(--color-brand)
+    border-color var(--color-brand)
+    color #ffffff
 
 .skills-grid
   display grid

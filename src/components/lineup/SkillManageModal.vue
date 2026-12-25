@@ -75,6 +75,8 @@ Teleport(to="body")
             )
               span {{ isSubmitting ? 'Đang Tải Lên Cloudinary...' : '💾 Lưu Kỹ Năng Vào Database' }}
 
+        SkillGroupEditor
+
         //- Danh sách kỹ năng hiện có
         .skills-catalog-section
           .catalog-header
@@ -112,6 +114,7 @@ Teleport(to="body")
 import { ref } from 'vue';
 import { useSkillStore } from '../../stores/skillStore';
 import { useThemeStore } from '../../stores/themeStore';
+import SkillGroupEditor from './SkillGroupEditor.vue';
 import Swal from 'sweetalert2';
 
 defineProps({

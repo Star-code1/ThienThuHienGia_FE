@@ -5,6 +5,7 @@ import Swal from 'sweetalert2';
 export const useSkillStore = defineStore('skill', {
   state: () => ({
     skills: [],
+    groups: [], // nhóm kỹ năng: { _id, name, skillIds }
     loading: false,
   }),
 
@@ -43,6 +44,25 @@ export const useSkillStore = defineStore('skill', {
       } finally {
         this.loading = false;
       }
+    },
+
+    async fetchGroups() {
+      try {
+        this.groups = (await api.getSkillGroups()).data || [];
+      } catch (err) {
+        console.warn('Không tải được nhóm kỹ năng:', err);
+      }
+    },
+
+    // Tạo hoặc sửa nhóm; lỗi ném ra để nơi gọi hiển thị
+    async saveGroup({ id, name, skillIds }) {
+      const { data } = await (id ? api.updateSkillGroup(id, { name, skillIds }) : api.createSkillGroup({ name, skillIds }));
+      this.groups = id ? this.groups.map((g) => (g._id === id ? data : g)) : [...this.groups, data];
+    },
+
+    async deleteGroup(id) {
+      await api.deleteSkillGroup(id);
+      this.groups = this.groups.filter((g) => g._id !== id);
     },
 
     async addSkill({ name, iconUrl, category, description }) {
