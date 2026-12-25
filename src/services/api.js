@@ -31,7 +31,7 @@ apiClient.interceptors.response.use(
 );
 
 export default {
-  // Lấy danh sách events đang active
+  // Lấy danh sách events: đang mở và đã qua (closedAt)
   getActiveEvents() {
     return apiClient.get('/events/active');
   },
@@ -46,6 +46,10 @@ export default {
   // Đánh dấu thành viên Vote mà không đánh (No-Show)
   toggleNoShow(eventId, data) {
     return apiClient.put(`/attendance/${eventId}/toggle-no-show`, data);
+  },
+  // Lưu điểm danh thực tế cả trận: changes = [{ userId, noShow }]
+  saveNoShowBulk(eventId, changes) {
+    return apiClient.put(`/attendance/${eventId}/no-show/bulk`, { changes });
   },
   // Lấy bảng xếp hạng thành viên vắng mặt & điểm công tội
   getAbsentRankings(params = {}) {
@@ -70,6 +74,21 @@ export default {
   // Lưu sơ đồ đội hình mới (Chỉ lưu vào DB)
   saveLineup(eventId, lineupData) {
     return apiClient.post(`/lineup/${eventId}`, lineupData);
+  },
+  // Lịch sử đội hình (chỉ ban quản trị)
+  getLineupHistory(eventId) {
+    return apiClient.get(`/lineup/${eventId}/history`);
+  },
+  restoreLineupHistory(eventId, id) {
+    return apiClient.post(`/lineup/${eventId}/history/${id}/restore`);
+  },
+  // Vị trí hay đánh của từng người ở các trận gần đây
+  getPositionHistory(excludeEventId) {
+    return apiClient.get('/lineup/stats/positions', { params: { exclude: excludeEventId } });
+  },
+  // Trận sắp tới và vị trí của chính mình
+  getMyNextBattles() {
+    return apiClient.get('/lineup/me/next');
   },
   // Kích hoạt gửi thông báo đội hình đến thành viên qua Discord DM
   notifyLineup(eventId) {

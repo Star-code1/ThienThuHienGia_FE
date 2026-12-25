@@ -21,6 +21,15 @@ import '@fontsource/noto-serif/latin-700.css'
 import './assets/main.css'
 import './styles/theme.css'
 
+// Web vừa cập nhật nên file trang cũ không còn: tải lại một lần để lấy bản mới
+window.addEventListener('vite:preloadError', (event) => {
+  const last = Number(sessionStorage.getItem('ttm_reload_at') || 0)
+  if (Date.now() - last < 30000) return
+  sessionStorage.setItem('ttm_reload_at', String(Date.now()))
+  event.preventDefault()
+  window.location.reload()
+})
+
 const app = createApp(App)
 const pinia = createPinia()
 

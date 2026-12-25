@@ -49,6 +49,28 @@
       span.cc-badge(v-for="b in badges" :key="b.name" :title="b.desc")
         | {{ b.icon }} {{ b.name }}
 
+  //- Vị trí trận sắp tới
+  .next-card(v-if="nextLoaded")
+    h3.next-title ⚔️ VỊ TRÍ TRẬN TỚI
+    p.cc-empty(v-if="nextError") Chưa tải được trận sắp tới, đạo hữu tải lại trang giúp nhé.
+    p.cc-empty(v-else-if="!nextBattles.length") Hiện chưa có trận nào sắp diễn ra.
+    .next-item(v-for="b in nextBattles" :key="b.eventId")
+      .next-head
+        span.next-name {{ b.title }}
+        span.next-time {{ formatStart(b.startAt) }}
+      .next-vote(:class="{ warn: !b.vote }") {{ VOTES[b.vote] || '⏳ Đạo hữu chưa vote, hãy vào Discord điểm danh.' }}
+      template(v-if="b.position")
+        .next-pos
+          b {{ b.position.divisionName }} · {{ b.position.teamName }}
+          span  · Ô {{ b.position.slot }}{{ b.position.slot === 1 ? ' (trưởng team)' : '' }}
+        p.next-line(v-if="b.position.leaderName") Trưởng đoàn: {{ b.position.leaderName }}
+        p.next-line(v-if="b.position.skills.length") Kỹ năng: {{ b.position.skills.map((s) => s.name).join(', ') }}
+        p.next-line(v-if="b.position.note") Ghi chú: {{ b.position.note }}
+        p.next-line(v-if="b.position.teamNote") Team: {{ b.position.teamNote }}
+        p.next-line(v-if="b.position.divisionNote") Đoàn: {{ b.position.divisionNote }}
+        p.next-line(v-if="b.position.teammates.length") Cùng team: {{ b.position.teammates.map((t) => t.name).join(', ') }}
+      p.next-line(v-else-if="b.vote !== 'absent'") {{ b.lineupReady ? 'Đội hình đang xếp, đạo hữu chưa có vị trí.' : 'Đội hình chưa được xếp.' }}
+
   //- Main Profile Card
   .profile-main-card
     .bg-watermark 📜
@@ -88,6 +110,7 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue';
 import api from '../services/api';
+import { formatStart } from '../utils/events';
 import { getRealm, getBadges } from '../utils/cultivation';
 import { useAuthStore } from '../stores/authStore';
 import { useThemeStore } from '../stores/themeStore';
@@ -116,6 +139,26 @@ const badges = computed(() => (myStats.value ? getBadges(myStats.value) : []));
 const attendRate = computed(() => {
   const m = myStats.value;
   return m && m.totalEvents > 0 ? Math.round((m.attendedCount / m.totalEvents) * 100) : 0;
+});
+
+const VOTES = {
+  present: '✅ Đã vote tham gia',
+  bench: '🪑 Đã vote dự bị',
+  late: '⏰ Đã báo đến trễ',
+  tentative: '⚖️ Đang vote chưa chắc chắn',
+  absent: '🚫 Đã báo vắng',
+};
+const nextBattles = ref([]);
+const nextLoaded = ref(false);
+const nextError = ref(false);
+onMounted(async () => {
+  try {
+    nextBattles.value = (await api.getMyNextBattles()).data?.data || [];
+  } catch (e) {
+    nextError.value = true;
+  } finally {
+    nextLoaded.value = true;
+  }
 });
 
 onMounted(async () => {
@@ -443,6 +486,50 @@ onMounted(async () => {
   width 0.95rem
   height 0.95rem
   object-fit contain
+
+.next-card
+  padding 1.1rem
+  border-radius var(--radius-2xl)
+  border 1px solid var(--color-border)
+  background var(--color-surface)
+  display flex
+  flex-direction column
+  gap 0.7rem
+
+.next-title
+  margin 0
+  font-size 0.9rem
+  font-weight 800
+
+.next-item
+  padding 0.8rem 1rem
+  border-radius var(--radius-xl, 16px)
+  background var(--color-bg-subtle)
+
+.next-head
+  display flex
+  flex-wrap wrap
+  justify-content space-between
+  gap 0.3rem 1rem
+
+.next-name
+  font-weight 800
+
+.next-time, .next-line, .next-vote
+  font-size 0.82rem
+  color var(--color-text-secondary)
+
+.next-vote
+  margin-top 0.25rem
+  &.warn
+    color #d97706
+
+.next-pos
+  margin-top 0.5rem
+  font-size 1rem
+
+.next-line
+  margin 0.25rem 0 0
 
 .cultivator-card
   position relative

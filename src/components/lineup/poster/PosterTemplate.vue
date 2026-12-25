@@ -1,6 +1,6 @@
 <template lang="pug">
 .poster
-  img.wm(src="/assets/img/logo-no-bg.png" alt="")
+  img.wm(src="/assets/img/logo-nobg-1024.webp" alt="")
   .frame
   svg.corner.tl(viewBox="0 0 150 150" fill="none" stroke="#c8a04a" stroke-width="2.2")
     path(d="M8 140V30Q8 8 30 8H140")
@@ -33,7 +33,7 @@
         .l1(:class="titleSize") {{ leftTitle }}
         .l2 {{ model.totalAssigned }} ĐỆ TỬ XUẤT TRẬN
       .brand
-        img(src="/assets/img/logo-no-bg.png" alt="Thiên Thư Môn")
+        img(src="/assets/img/logo-nobg-1024.webp" alt="Thiên Thư Môn")
       .side.r
         .l1 TẬP HỢP {{ model.meetTime }}
         .l2 KHAI CHIẾN {{ model.startTime }}

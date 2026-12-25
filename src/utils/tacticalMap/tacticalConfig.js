@@ -1,11 +1,11 @@
 // src/utils/tacticalMap/tacticalConfig.js
 import cuulinhImg from '../../assets/cuulinh.webp';
-import huyencoImg from '../../assets/huyenco.png';
+import huyencoImg from '../../assets/huyenco.webp';
 import huyethaImg from '../../assets/huyetha.webp';
-import longngamImg from '../../assets/longngam.png';
+import longngamImg from '../../assets/longngam.webp';
 import thantuongImg from '../../assets/thantuong.webp';
 import thietyImg from '../../assets/thiety.webp';
-import toaimongImg from '../../assets/toaimong.png';
+import toaimongImg from '../../assets/toaimong.webp';
 import tovanImg from '../../assets/tovan.webp';
 
 export const SIDES = [

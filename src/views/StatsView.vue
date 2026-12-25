@@ -44,11 +44,7 @@
           @change="handleEventChange"
         )
           option(value="" disabled) -- Chọn sự kiện xuất trận --
-          option(
-            v-for="event in store.events"
-            :key="event.messageId"
-            :value="event.messageId"
-          ) {{ event.name || event.title }}
+          EventOptions(:events="store.events")
 
     //- Summary Metrics Grid
     .metrics-grid
@@ -134,14 +130,38 @@
       .noshow-header
         .noshow-title-group
           h3.noshow-title ⚖️ ĐIỂM DANH THỰC TẾ & XỬ PHẠT "VOTE MÀ KHÔNG ĐÁNH" (-3 ĐIỂM)
-          p.noshow-desc(v-if="authStore.canEdit") Quản trị viên bấm nút xử phạt đối với thành viên vote đi nhưng thực tế không vào tham chiến.
+          p.noshow-desc(v-if="checkMode") Bấm vào người KHÔNG vào đánh, xong bấm Lưu một lần cho cả trận.
+          p.noshow-desc(v-else-if="authStore.canEdit") Bấm "Điểm danh cả trận" để tick nhanh, hoặc xử phạt từng người ở bảng dưới.
           p.noshow-desc(v-else) Danh sách đệ tử đã đăng ký tham chiến trận này.
 
         .noshow-stat-badge
           span.badge-highlight {{ noShowAttendeesCount }}
           span / {{ activeAttendees.length }} người bị đánh dấu bỏ trận
 
-      .attendees-table-wrap(v-if="activeAttendees.length > 0")
+      .check-bar(v-if="authStore.canEdit && activeAttendees.length > 0")
+        template(v-if="!checkMode")
+          button.btn-check-main(@click="startCheck") ✅ Điểm danh cả trận
+          span.check-note(v-if="currentEvent?.checkedAt") Đã điểm danh {{ formatDateTime(currentEvent.checkedAt) }}{{ currentEvent.checkedBy ? ' bởi ' + currentEvent.checkedBy : '' }}
+        template(v-else)
+          input.search-input-small.check-search(v-model="checkQuery" type="text" placeholder="Tìm tên...")
+          span.check-note Có đánh: {{ activeAttendees.length - absentIds.size }} · Bỏ trận: {{ absentIds.size }}
+          button.btn-check-main(:disabled="savingCheck" @click="saveCheck") {{ savingCheck ? 'Đang lưu...' : '💾 Lưu (' + checkChanges.length + ' thay đổi)' }}
+          button.btn-check-cancel(:disabled="savingCheck" @click="checkMode = false") Hủy
+
+      .check-grid(v-if="checkMode")
+        button.check-card(
+          v-for="user in checkList"
+          :key="user.userId"
+          type="button"
+          :class="{ 'is-absent': absentIds.has(user.userId) }"
+          :aria-pressed="absentIds.has(user.userId)"
+          @click="toggleAbsent(user.userId)"
+        )
+          img.check-icon(v-if="getClassIcon(user.className)" :src="getClassIcon(user.className)" :alt="user.className")
+          span.check-name {{ user.displayName || user.username }}
+          span.check-state {{ absentIds.has(user.userId) ? '✕ Bỏ trận' : '✓ Có đánh' }}
+
+      .attendees-table-wrap(v-else-if="activeAttendees.length > 0")
         table.attendees-table
           thead
             tr
@@ -512,6 +532,8 @@ import { CLASS_LIST, getClassHex, getClassIcon } from '../theme/classColors';
 import api from '../services/api';
 import ClassBarChart from '../components/ClassBarChart.vue';
 import MonthlyAbsenceStats from '../components/stats/MonthlyAbsenceStats.vue';
+import EventOptions from '../components/common/EventOptions.vue';
+import { splitEvents } from '../utils/events';
 import Swal from 'sweetalert2';
 
 const store = useLineupStore();
@@ -556,6 +578,48 @@ const noShowAttendeesCount = computed(() => {
   return activeAttendees.value.filter((a) => a.noShow).length;
 });
 
+// ── ĐIỂM DANH THỰC TẾ CẢ TRẬN ──
+const checkMode = ref(false);
+const checkQuery = ref('');
+const absentIds = ref(new Set());
+const savingCheck = ref(false);
+const currentEvent = computed(() => store.events.find((e) => e.messageId === selectedMessageId.value) || null);
+const checkList = computed(() => {
+  const q = checkQuery.value.trim().toLowerCase();
+  return activeAttendees.value.filter((u) => !q || `${u.displayName || ''} ${u.username || ''}`.toLowerCase().includes(q));
+});
+const checkChanges = computed(() => activeAttendees.value
+  .filter((u) => !!u.noShow !== absentIds.value.has(u.userId))
+  .map((u) => ({ userId: u.userId, noShow: absentIds.value.has(u.userId) })));
+const formatDateTime = (d) => new Date(d).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+
+const startCheck = () => {
+  absentIds.value = new Set(activeAttendees.value.filter((u) => u.noShow).map((u) => u.userId));
+  checkQuery.value = '';
+  checkMode.value = true;
+};
+const toggleAbsent = (id) => {
+  const next = new Set(absentIds.value);
+  if (!next.delete(id)) next.add(id);
+  absentIds.value = next;
+};
+const saveCheck = async () => {
+  savingCheck.value = true;
+  const eventId = selectedMessageId.value;
+  const event = currentEvent.value;
+  try {
+    const { data } = await api.saveNoShowBulk(eventId, checkChanges.value);
+    if (event) Object.assign(event, { checkedAt: data.checkedAt, checkedBy: data.checkedBy });
+    checkMode.value = false;
+    await Promise.all([fetchEventAttendees(eventId), fetchAbsentRankings()]);
+    Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Đã lưu điểm danh thực tế', showConfirmButton: false, timer: 1800, background: '#12161f', color: '#e0b854' });
+  } catch (err) {
+    Swal.fire({ icon: 'error', title: 'Lưu thất bại', text: err.response?.data?.message || err.message, background: '#12161f', color: '#ffffff' });
+  } finally {
+    savingCheck.value = false;
+  }
+};
+
 const filteredUnvotedMembers = computed(() => {
   let list = [...unvotedMembers.value];
   if (unvotedSearchQuery.value.trim()) {
@@ -574,6 +638,7 @@ const filteredUnvotedMembers = computed(() => {
 });
 
 const handleEventChange = async () => {
+  checkMode.value = false;
   if (selectedMessageId.value) {
     store.fetchEventData(selectedMessageId.value);
     await Promise.all([
@@ -689,7 +754,9 @@ onMounted(async () => {
   await store.fetchEventsList();
 
   if (store.events && store.events.length > 0) {
-    selectedMessageId.value = store.events[0].messageId;
+    // Mở sẵn trận đang/sắp đánh gần nhất, không có thì trận vừa qua
+    const { upcoming, past } = splitEvents(store.events);
+    selectedMessageId.value = (upcoming[0] || past[0]).messageId;
     store.fetchEventData(selectedMessageId.value);
     await Promise.all([
       fetchEventAttendees(selectedMessageId.value),
@@ -1495,6 +1562,80 @@ const getEvalText = (score, totalAbsent) => {
   color #34d399
   font-size 0.72rem
   font-weight 700
+
+.check-bar
+  display flex
+  flex-wrap wrap
+  align-items center
+  gap 0.6rem
+
+.check-note
+  font-size 0.78rem
+  color var(--color-muted)
+
+.check-search
+  max-width 14rem
+
+.btn-check-main, .btn-check-cancel
+  padding 0.5rem 1rem
+  border-radius 0.6rem
+  font-size 0.8rem
+  font-weight 700
+  cursor pointer
+  border 1px solid var(--color-border)
+  background transparent
+  color inherit
+  &:disabled
+    opacity 0.5
+    cursor not-allowed
+
+.btn-check-main
+  background var(--color-brand)
+  border-color var(--color-brand)
+  color #fff
+
+.check-grid
+  display grid
+  grid-template-columns repeat(auto-fill, minmax(13rem, 1fr))
+  gap 0.5rem
+
+.check-card
+  display flex
+  align-items center
+  gap 0.5rem
+  min-height 2.75rem
+  padding 0.4rem 0.7rem
+  border-radius 0.6rem
+  border 1px solid rgba(16, 185, 129, 0.45)
+  background rgba(16, 185, 129, 0.08)
+  color inherit
+  text-align left
+  cursor pointer
+  &.is-absent
+    border-color #ef4444
+    background rgba(239, 68, 68, 0.15)
+    .check-state
+      color #ef4444
+
+.check-icon
+  width 1.3rem
+  height 1.3rem
+  object-fit contain
+
+.check-name
+  flex 1
+  min-width 0
+  font-size 0.82rem
+  font-weight 700
+  overflow hidden
+  text-overflow ellipsis
+  white-space nowrap
+
+.check-state
+  font-size 0.72rem
+  font-weight 700
+  color #10b981
+  white-space nowrap
 
 .btn-toggle-noshow
   padding 0.35rem 0.75rem

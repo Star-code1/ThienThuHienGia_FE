@@ -66,12 +66,11 @@
     .record-card(
       v-for="item in records"
       :key="item._id"
-      :class="(item.result === 'thang' || item.result === 'win') ? 'border-win' : 'border-loss'"
+      :class="'border-' + resultOf(item).kind"
     )
       .card-top-header
         .header-title-flex
-          span.result-badge(:class="(item.result === 'thang' || item.result === 'win') ? 'badge-win' : 'badge-loss'")
-            | {{ (item.result === 'thang' || item.result === 'win') ? '🏆 CHIẾN THẮNG' : '💔 RÚT KINH NGHIỆM' }}
+          span.result-badge(:class="'badge-' + resultOf(item).kind") {{ resultOf(item).label }}
           h3.record-match-title {{ item.matchTitle }}
 
         .header-actions-right
@@ -80,12 +79,22 @@
             button.btn-icon-action(@click="openEditModal(item)" title="Sửa dữ liệu") ✏️
             button.btn-icon-action.btn-delete(@click="deleteRecord(item._id)" title="Xóa dữ liệu") 🗑️
 
+      //- Bài viết từ lệnh /chienbao
+      .report-box(v-if="item.report")
+        h4.box-sec-title
+          span.sec-icon 📜
+          span CHIẾN BÁO
+        p.sec-content.report-text(:class="{ clamped: !openReports.has(item._id) }") {{ plainReport(item.report) }}
+        .report-actions
+          button.report-link(type="button" @click="toggleReport(item._id)") {{ openReports.has(item._id) ? 'Thu gọn' : 'Đọc cả bài' }}
+          a.report-link(v-if="isHttp(item.reportUrl)" :href="item.reportUrl" target="_blank" rel="noopener") Xem trên Discord (có ảnh)
+
       .record-body-grid
         .analysis-box.box-mistakes
           h4.box-sec-title
             span.sec-icon ⚠️
             span ĐIỂM HẠN CHẾ & LỖI SAI CẦN RÚT KINH NGHIỆM
-          p.sec-content {{ item.mistakes }}
+          p.sec-content {{ item.mistakes || 'Chưa ghi nhận. Ban quản trị bấm ✏️ để bổ sung.' }}
 
         .analysis-box.box-improvements
           h4.box-sec-title
@@ -139,13 +148,17 @@
                 select.form-select(v-model="form.result")
                   option(value="thua") 💔 Thua / Rút Kinh Nghiệm
                   option(value="thang") 🏆 Thắng Lợi
+                  option(value="hoa") 🤝 Hòa
+                  option(v-if="isReport" value="chua-ro") ❔ Chưa rõ
 
             .form-group
-              label.form-label Điểm Hạn Chế & Lỗi Sai CẦN Rút Kinh Nghiệm <span class="required-star">*</span>
+              label.form-label
+                | Điểm Hạn Chế & Lỗi Sai CẦN Rút Kinh Nghiệm
+                span.required-star(v-if="!isReport")  *
               textarea.form-textarea(
                 v-model="form.mistakes"
                 rows="4"
-                required
+                :required="!isReport"
                 placeholder="Mô tả các lỗi về xếp đội hình, voice call, di chuyển, dùng skill..."
               )
 
@@ -242,6 +255,26 @@ const loading = ref(true);
 const showModal = ref(false);
 const isEditing = ref(false);
 const editingId = ref(null);
+const isReport = ref(false); // bản ghi từ /chienbao: phần sai sót có thể để trống
+
+const RESULTS = {
+  thang: { kind: 'win', label: '🏆 CHIẾN THẮNG' },
+  thua: { kind: 'loss', label: '💔 RÚT KINH NGHIỆM' },
+  hoa: { kind: 'draw', label: '🤝 HÒA' },
+  'chua-ro': { kind: 'draw', label: '❔ CHƯA RÕ KẾT QUẢ' },
+};
+const ALIAS = { win: 'thang', loss: 'thua', draw: 'hoa' };
+const resultOf = (item) => RESULTS[ALIAS[item.result] || item.result] || RESULTS.thua;
+
+const openReports = ref(new Set());
+const toggleReport = (id) => {
+  const next = new Set(openReports.value);
+  if (!next.delete(id)) next.add(id);
+  openReports.value = next;
+};
+const isHttp = (url) => /^https?:\/\//i.test(url || '');
+// Bài viết dùng Markdown của Discord: bỏ ký hiệu để đọc như chữ thường
+const plainReport = (text) => text.replace(/^-{3,}$/gm, '').replace(/^#+\s*/gm, '').replace(/\*\*/g, '').replace(/\n{3,}/g, '\n\n').trim();
 const isSubmitting = ref(false);
 
 // Dropzone & Drag/Paste state
@@ -279,6 +312,7 @@ const fetchRecords = async () => {
 const openCreateModal = () => {
   isEditing.value = false;
   editingId.value = null;
+  isReport.value = false;
   form.matchTitle = '';
   form.eventDate = new Date().toISOString().split('T')[0];
   form.result = 'thua';
@@ -291,9 +325,10 @@ const openCreateModal = () => {
 const openEditModal = (item) => {
   isEditing.value = true;
   editingId.value = item._id;
+  isReport.value = item.source === 'chienbao';
   form.matchTitle = item.matchTitle || '';
   form.eventDate = item.eventDate ? item.eventDate.split('T')[0] : new Date().toISOString().split('T')[0];
-  form.result = item.result || 'thua';
+  form.result = ALIAS[item.result] || item.result || 'thua';
   form.mistakes = item.mistakes || '';
   form.improvements = item.improvements || '';
   form.images = item.images ? JSON.parse(JSON.stringify(item.images)) : [];
@@ -534,7 +569,7 @@ const handleFileChange = async (event, idx) => {
 };
 
 const handleSubmit = async () => {
-  if (!form.matchTitle.trim() || !form.mistakes.trim()) return;
+  if (!form.matchTitle.trim() || (!isReport.value && !form.mistakes.trim())) return;
 
   isSubmitting.value = true;
   try {
@@ -833,6 +868,34 @@ onMounted(() => {
   &.border-loss
     border-color rgba(239, 68, 68, 0.3)
 
+.report-box
+  padding 1rem
+  border-radius var(--radius-lg, 14px)
+  border 1px solid var(--color-border)
+  background var(--color-bg-subtle)
+
+.report-text.clamped
+  display -webkit-box
+  -webkit-line-clamp 5
+  -webkit-box-orient vertical
+  overflow hidden
+
+.report-actions
+  display flex
+  flex-wrap wrap
+  gap 1rem
+  margin-top 0.6rem
+
+.report-link
+  padding 0
+  border none
+  background transparent
+  color var(--color-brand)
+  font-size 0.8rem
+  font-weight 700
+  cursor pointer
+  text-decoration underline
+
 .card-top-header
   display flex
   align-items center
@@ -864,6 +927,11 @@ onMounted(() => {
       background rgba(16, 185, 129, 0.15)
       color #34d399
       border-color rgba(16, 185, 129, 0.3)
+
+  &.badge-draw
+    background var(--color-bg-subtle)
+    color var(--color-text)
+    border-color var(--color-border)
 
   &.badge-loss
     background #fee2e2

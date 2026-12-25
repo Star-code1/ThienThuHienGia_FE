@@ -345,6 +345,24 @@ export const useLineupStore = defineStore('lineup', {
       this._withPoolSync(() => removeBlock(this.divisions, dreamTeamId));
     },
 
+    // ======================= LỊCH SỬ & GỢI Ý =======================
+    async restoreLineupHistory(id) {
+      const eventId = this.eventId;
+      this._flushSync(); // thao tác vừa làm phải tới server trước để vào lịch sử
+      await api.restoreLineupHistory(eventId, id);
+      // Đang nối real-time thì server tự phát sơ đồ mới; mất kết nối thì tải lại
+      if (!this.connected && this.eventId === eventId) await this.fetchEventData(eventId);
+    },
+
+    // Chỉ điền ô còn trống và người còn trong Hàng Chờ (người khác có thể vừa sửa)
+    applySuggestion(picks) {
+      picks.forEach(({ dIdx, tIdx, sIdx, member }) => {
+        const slot = this.divisions[dIdx]?.teams?.[tIdx]?.slots?.[sIdx];
+        if (!slot || slot.userId || !this.attendancePool.some((m) => m.userId === member.userId)) return;
+        this.assignFromPool({ targetDIdx: dIdx, targetTIdx: tIdx, targetSIdx: sIdx, member });
+      });
+    },
+
     // ======================= TRƯỞNG ĐOÀN =======================
     setDivisionLeader(dIdx, { userId, name }) {
       const div = this.divisions[dIdx];

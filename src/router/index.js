@@ -1,14 +1,16 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomeView from '../views/HomeView.vue';
-import LineupView from '../views/LineupView.vue';
-import ScheduleView from '../views/ScheduleView.vue';
-import RosterView from '../views/RosterView.vue';
-import StatsView from '../views/StatsView.vue';
-import AuthCallbackView from '../views/AuthCallbackView.vue';
-import ProfileView from '../views/ProfileView.vue';
-import MatchAnalysisView from '../views/MatchAnalysisView.vue';
-import TacticalMapView from '../views/TacticalMapView.vue';
 import { useAuthStore } from '../stores/authStore';
+
+// Mỗi trang tải riêng khi mở
+const LineupView = () => import('../views/LineupView.vue');
+const ScheduleView = () => import('../views/ScheduleView.vue');
+const RosterView = () => import('../views/RosterView.vue');
+const StatsView = () => import('../views/StatsView.vue');
+const AuthCallbackView = () => import('../views/AuthCallbackView.vue');
+const ProfileView = () => import('../views/ProfileView.vue');
+const MatchAnalysisView = () => import('../views/MatchAnalysisView.vue');
+const TacticalMapView = () => import('../views/TacticalMapView.vue');
 
 const routes = [
   {

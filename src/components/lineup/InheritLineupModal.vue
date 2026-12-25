@@ -130,6 +130,7 @@ Teleport(to="body")
 import { ref, computed, watch } from 'vue';
 import { useThemeStore } from '../../stores/themeStore';
 import { useLineupStore } from '../../stores/lineupStore';
+import { splitEvents } from '../../utils/events';
 import Swal from 'sweetalert2';
 
 const props = defineProps({
@@ -153,7 +154,8 @@ const showSkippedList = ref(false);
 const showPoolList = ref(false);
 
 const availableSourceEvents = computed(() => {
-  return lineupStore.events.filter((e) => e.messageId !== lineupStore.eventId);
+  const { past, upcoming } = splitEvents(lineupStore.events);
+  return [...past, ...upcoming].filter((e) => e.messageId !== lineupStore.eventId);
 });
 
 const currentEventName = computed(() => {

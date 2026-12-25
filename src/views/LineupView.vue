@@ -48,6 +48,22 @@
         span ⤵
         span Chèn Dream Team
 
+      //- Gợi ý xếp người trong Hàng Chờ + lịch sử đội hình
+      button.btn-action.btn-dreamteam(
+        v-if="authStore.canEdit && store.viewMode === 'edit' && store.eventId"
+        @click="showSuggest = true"
+        title="Gợi ý chỗ cho người trong Hàng Chờ theo vị trí hay đánh và phái"
+      )
+        span ✨
+        span Gợi Ý Xếp Đội
+      button.btn-action.btn-manage-skills(
+        v-if="authStore.canEdit && store.eventId"
+        @click="showHistory = true"
+        title="Xem và khôi phục các bản đội hình gần đây"
+      )
+        span 🕘
+        span Lịch Sử
+
       //- Nút Quản Lý Kỹ Năng / Phân Công Database
       button.btn-action.btn-manage-skills(
         @click="showSkillManageModal = true"
@@ -89,11 +105,7 @@
           @change="handleEventChange"
         )
           option(value="" disabled) -- Chọn chiến kỳ --
-          option(
-            v-for="event in store.events"
-            :key="event.messageId"
-            :value="event.messageId"
-          ) {{ event.name || event.title }}
+          EventOptions(:events="store.events")
 
       //- Nút Xuất Ảnh PNG
       button.btn-action.btn-capture(
@@ -203,6 +215,8 @@
 
   DreamTeamManageModal(:visible="showDreamTeamManage" @close="showDreamTeamManage = false")
   DreamTeamInsertModal(:visible="showDreamTeamInsert" @close="showDreamTeamInsert = false")
+  SuggestLineupModal(:visible="showSuggest" @close="showSuggest = false")
+  LineupHistoryModal(:visible="showHistory" @close="showHistory = false")
 
   //- Modal kế thừa trận đồ từ chiến kỳ trước
   InheritLineupModal(
@@ -229,6 +243,9 @@ import PresenceLayer from '../components/lineup/PresenceLayer.vue';
 import PosterPreviewModal from '../components/lineup/poster/PosterPreviewModal.vue';
 import DreamTeamManageModal from '../components/lineup/DreamTeamManageModal.vue';
 import DreamTeamInsertModal from '../components/lineup/DreamTeamInsertModal.vue';
+import SuggestLineupModal from '../components/lineup/SuggestLineupModal.vue';
+import LineupHistoryModal from '../components/lineup/LineupHistoryModal.vue';
+import EventOptions from '../components/common/EventOptions.vue';
 import { useAuthStore } from '../stores/authStore';
 import { CLASS_LIST } from '../theme/classColors';
 
@@ -238,6 +255,8 @@ const themeStore = useThemeStore();
 const authStore = useAuthStore();
 const showDreamTeamManage = ref(false);
 const showDreamTeamInsert = ref(false);
+const showSuggest = ref(false);
+const showHistory = ref(false);
 
 const selectedMessageId = ref('');
 const lineupCaptureRef = ref(null);
